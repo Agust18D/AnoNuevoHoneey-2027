@@ -1708,5 +1708,154 @@
 })();
 </script>
 <!-- /TOAST_LETTER_VIDEO_V2_2027 -->
+<!-- VIDEO_CLEAN_NEW_LETTER_2027 -->
+<style id="video-clean-new-letter-2027">
+  /* 1. Quitar la carta del modal de video para que solo quede el video */
+  [role="dialog"]:has(video) [class*="carta"],
+  [role="dialog"]:has(video) [class*="letter"],
+  [role="dialog"]:has(video) [id*="carta"],
+  [role="dialog"]:has(video) [id*="letter"],
+  .modal:has(video) [class*="carta"],
+  .modal:has(video) [class*="letter"],
+  .hide-letter-in-video-2027 {
+    display: none !important;
+  }
+
+  /* 2. Carta del brindis: oculta fuera, visible solo dentro del brindis abierto */
+  #brindis-carta-2027 {
+    display: none !important;
+  }
+
+  .brindis-host-2027 #brindis-carta-2027 {
+    display: block !important;
+    margin-top: 16px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(59, 7, 100, 0.85), rgba(15, 10, 32, 0.98));
+    border: 1px solid rgba(245, 208, 122, 0.65);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    color: #faf5ff;
+    max-height: 46dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    text-align: left;
+    line-height: 1.72;
+    font-size: 0.98rem;
+  }
+
+  #brindis-carta-2027 .brindis-carta-firma {
+    margin-top: 12px;
+    color: #fde68a;
+    font-weight: 600;
+    text-align: right;
+  }
+</style>
+
+<script id="video-clean-new-letter-js-2027">
+(function() {
+  const TARGET_TITLE = "Te dedico esta canción <3";
+  const LETTER_LINES = ["Mi bella flor de cerezo, entrar a este 2027 sabiendo que existes ya es mi mejor regalo. No hace falta que todo sea perfecto mientras tengamos ganas de cuidarnos y de volver a buscarnos.", "Me encanta la paz que me deja tu voz, la forma en que iluminas hasta los días más cansados y cómo cada detalle contigo se vuelve un lugar seguro al que siempre quiero regresar.", "Ojalá este año te regale mañanas tranquilas, música que te haga sonreír sin avisar, metas cumplidas y cero pesos que cargues sola; aquí voy a estar, cerquita, acompañándote.", "Brindemos por lo que ya vivimos, por lo que estamos construyendo y por todas las noches que aún nos faltan por mirar al cielo."];
+
+  function cleanVideoModal() {
+    const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walker.nextNode())) {
+      if (n.parentElement && n.parentElement.closest("#brindis-carta-2027")) continue;
+      if (/^\s*ILY\s*season\s*$/i.test(n.nodeValue || "")) {
+        n.nodeValue = TARGET_TITLE;
+      }
+    }
+
+    document.querySelectorAll('[role="dialog"], .modal, .modal-content').forEach((dlg) => {
+      if (!dlg.querySelector("video")) return;
+      dlg.querySelectorAll('[class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"]').forEach((el) => {
+        if (el.id !== "brindis-carta-2027") el.classList.add("hide-letter-in-video-2027");
+      });
+      dlg.querySelectorAll("p").forEach((p) => {
+        const t = (p.textContent || "").trim();
+        if (t.length > 90 && !p.closest("#brindis-carta-2027")) {
+          p.classList.add("hide-letter-in-video-2027");
+        }
+      });
+    });
+  }
+
+  function isVisible(el) {
+    if (!el || el === document.body || el === document.documentElement) return false;
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return r.width >= 200 && r.height >= 140 && cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity || "1") > 0.1;
+  }
+
+  function findOpenBrindisModal() {
+    const candidates = Array.from(document.querySelectorAll(
+      '[role="dialog"], dialog[open], .modal.show, .modal.open, .modal.active, [class*="modal"][class*="open"], [class*="modal"][class*="show"], [class*="brindis"], [id*="brindis"]'
+    ));
+    const scored = [];
+    for (const el of candidates) {
+      if (el.id === "brindis-carta-2027" || el.querySelector("video")) continue;
+      if (el.contains(document.getElementById("btn-deseos-2027"))) continue;
+      if (!isVisible(el)) continue;
+
+      const meta = ((el.id || "") + " " + (el.className || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      const txt = (el.innerText || "").toLowerCase();
+      const hasClose = !!el.querySelector('button[aria-label*="close" i], button[aria-label*="cerrar" i], .close, .btn-close, [data-close]');
+      if (meta.includes("toast") || meta.includes("brindis") || txt.includes("brindis") || txt.includes("salud") || hasClose) {
+        const r = el.getBoundingClientRect();
+        if (r.height > window.innerHeight * 0.96 && !hasClose && !meta.includes("modal")) continue;
+        scored.push({ el, area: r.width * r.height });
+      }
+    }
+    scored.sort((a, b) => a.area - b.area);
+    return scored[0] ? scored[0].el : null;
+  }
+
+  function syncBrindisLetter() {
+    let box = document.getElementById("brindis-carta-2027");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "brindis-carta-2027";
+      box.innerHTML =
+        LETTER_LINES.map((line) => `<p style="margin:0 0 12px;color:#faf5ff;-webkit-text-fill-color:#faf5ff;">${line.replace(/</g, "&lt;")}</p>`).join("") +
+        `<div class="brindis-carta-firma">Con todo mi cariño, Walther &lt;3</div>`;
+    }
+
+    const host = findOpenBrindisModal();
+    document.querySelectorAll(".brindis-host-2027").forEach((h) => {
+      if (h !== host) h.classList.remove("brindis-host-2027");
+    });
+
+    if (host) {
+      host.classList.add("brindis-host-2027");
+      if (box.parentElement !== host) host.appendChild(box);
+    } else if (box.parentElement !== document.body) {
+      document.body.appendChild(box);
+    }
+  }
+
+  function run() {
+    cleanVideoModal();
+    syncBrindisLetter();
+  }
+
+  ["click", "pointerup", "touchend"].forEach((ev) => {
+    document.addEventListener(ev, () => {
+      setTimeout(run, 60);
+      setTimeout(run, 260);
+      setTimeout(run, 650);
+    }, true);
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run, { once: true });
+  } else {
+    run();
+  }
+
+  const obs = new MutationObserver(run);
+  obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "open"] });
+})();
+</script>
+<!-- /VIDEO_CLEAN_NEW_LETTER_2027 -->
 </body>
 </html>
