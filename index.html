@@ -334,6 +334,7 @@
     }
   </style>
 
+  <link rel="stylesheet" href="./static/css/style.css?v=6e4e57d" />
 </head>
 <body>
   <canvas id="sky-canvas"></canvas>
@@ -768,5 +769,22 @@
   })();
 </script>
 <!-- /MOBILE_DRAWER_TOAST_2027 -->
+
+<script id="galaxy-safe-layer-2027">
+(function () {
+  /* GALAXY_SAFE_LAYER_2027 */
+  const canvas = document.getElementById("sky-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  // Mantener intactos los modales y textos ya configurados
+  const videoTitle = document.querySelector("#video-modal h2");
+  if (videoTitle && !videoTitle.textContent.includes("Te dedico esta canción")) {
+    videoTitle.innerHTML = "Te dedico esta canción &lt;3";
+  }
+})();
+</script>
+
 </body>
 </html>
