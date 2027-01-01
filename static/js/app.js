@@ -1,3 +1,53 @@
+
+/* GH_PAGES_FALLBACK_2027 */
+(function() {
+  const STORAGE_KEY = "anonuevohoneey_2027_deseos_v1";
+  const SEED = [{"id": "b81f4eef", "autor": "wsw", "dedicado_a": "wsws", "categoria": "wssw", "mensaje": "wwss", "fecha": "2026-12-31 21:14", "cumplido": false}];
+  const origFetch = window.fetch.bind(window);
+
+  function readLocal() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (e) {}
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED));
+    return SEED.slice();
+  }
+
+  function writeLocal(list) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    if (url.includes("/api/deseos")) {
+      const method = ((init && init.method) || "GET").toUpperCase();
+      let list = readLocal();
+      if (method === "GET") {
+        return new Response(JSON.stringify(list), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (method === "POST") {
+        let body = {};
+        try { body = JSON.parse((init && init.body) || "{}"); } catch (e) {}
+        const item = Object.assign({
+          id: "local-" + Date.now().toString(36),
+          fecha: new Date().toISOString().slice(0, 10)
+        }, body);
+        list = [item].concat(list);
+        writeLocal(list);
+        return new Response(JSON.stringify(item), { status: 201, headers: { "Content-Type": "application/json" } });
+      }
+      if (method === "DELETE") {
+        const id = url.split("/api/deseos/")[1] || "";
+        list = list.filter(x => String(x.id) !== decodeURIComponent(id));
+        writeLocal(list);
+        return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+    }
+    return origFetch(input, init);
+  };
+})();
+
 // === SPRITES_PIXEL_GEOMETRICOS_START ===
 function createQuantizedCast(scale = 2) {
   const W = 176;
