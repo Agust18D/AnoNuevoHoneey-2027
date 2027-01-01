@@ -1708,9 +1708,8 @@
 })();
 </script>
 <!-- /TOAST_LETTER_VIDEO_V2_2027 -->
-<!-- VIDEO_CLEAN_NEW_LETTER_2027 -->
-<style id="video-clean-new-letter-2027">
-  /* 1. Quitar la carta del modal de video para que solo quede el video */
+<!-- VIDEO_CLEAN_SAFE_2027 -->
+<style id="video-clean-safe-2027">
   [role="dialog"]:has(video) [class*="carta"],
   [role="dialog"]:has(video) [class*="letter"],
   [role="dialog"]:has(video) [id*="carta"],
@@ -1721,7 +1720,6 @@
     display: none !important;
   }
 
-  /* 2. Carta del brindis: oculta fuera, visible solo dentro del brindis abierto */
   #brindis-carta-2027 {
     display: none !important;
   }
@@ -1751,20 +1749,17 @@
   }
 </style>
 
-<script id="video-clean-new-letter-js-2027">
+<script id="video-clean-safe-js-2027">
 (function() {
   const TARGET_TITLE = "Te dedico esta canción <3";
   const LETTER_LINES = ["Mi bella flor de cerezo, entrar a este 2027 sabiendo que existes ya es mi mejor regalo. No hace falta que todo sea perfecto mientras tengamos ganas de cuidarnos y de volver a buscarnos.", "Me encanta la paz que me deja tu voz, la forma en que iluminas hasta los días más cansados y cómo cada detalle contigo se vuelve un lugar seguro al que siempre quiero regresar.", "Ojalá este año te regale mañanas tranquilas, música que te haga sonreír sin avisar, metas cumplidas y cero pesos que cargues sola; aquí voy a estar, cerquita, acompañándote.", "Brindemos por lo que ya vivimos, por lo que estamos construyendo y por todas las noches que aún nos faltan por mirar al cielo."];
 
   function cleanVideoModal() {
-    const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
-    let n;
-    while ((n = walker.nextNode())) {
-      if (n.parentElement && n.parentElement.closest("#brindis-carta-2027")) continue;
-      if (/^\s*ILY\s*season\s*$/i.test(n.nodeValue || "")) {
-        n.nodeValue = TARGET_TITLE;
+    document.querySelectorAll('[role="dialog"] h1, [role="dialog"] h2, [role="dialog"] h3, .modal h1, .modal h2, .modal h3, .modal-title').forEach((el) => {
+      if (/^\s*ILY\s*season\s*$/i.test(el.textContent || "")) {
+        el.textContent = TARGET_TITLE;
       }
-    }
+    });
 
     document.querySelectorAll('[role="dialog"], .modal, .modal-content').forEach((dlg) => {
       if (!dlg.querySelector("video")) return;
@@ -1772,42 +1767,29 @@
         if (el.id !== "brindis-carta-2027") el.classList.add("hide-letter-in-video-2027");
       });
       dlg.querySelectorAll("p").forEach((p) => {
-        const t = (p.textContent || "").trim();
-        if (t.length > 90 && !p.closest("#brindis-carta-2027")) {
+        if ((p.textContent || "").trim().length > 90 && !p.closest("#brindis-carta-2027")) {
           p.classList.add("hide-letter-in-video-2027");
         }
       });
     });
   }
 
-  function isVisible(el) {
-    if (!el || el === document.body || el === document.documentElement) return false;
-    const r = el.getBoundingClientRect();
-    const cs = getComputedStyle(el);
-    return r.width >= 200 && r.height >= 140 && cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity || "1") > 0.1;
-  }
-
   function findOpenBrindisModal() {
-    const candidates = Array.from(document.querySelectorAll(
-      '[role="dialog"], dialog[open], .modal.show, .modal.open, .modal.active, [class*="modal"][class*="open"], [class*="modal"][class*="show"], [class*="brindis"], [id*="brindis"]'
-    ));
-    const scored = [];
+    const candidates = Array.from(document.querySelectorAll('[role="dialog"], dialog[open], .modal.show, .modal.open, .modal.active, [class*="brindis"], [id*="brindis"]'));
     for (const el of candidates) {
       if (el.id === "brindis-carta-2027" || el.querySelector("video")) continue;
       if (el.contains(document.getElementById("btn-deseos-2027"))) continue;
-      if (!isVisible(el)) continue;
-
-      const meta = ((el.id || "") + " " + (el.className || "") + " " + (el.getAttribute("aria-label") || "")).toLowerCase();
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      if (r.width < 200 || r.height < 140 || cs.display === "none" || cs.visibility === "hidden") continue;
+      const meta = ((el.id || "") + " " + (el.className || "")).toLowerCase();
       const txt = (el.innerText || "").toLowerCase();
-      const hasClose = !!el.querySelector('button[aria-label*="close" i], button[aria-label*="cerrar" i], .close, .btn-close, [data-close]');
-      if (meta.includes("toast") || meta.includes("brindis") || txt.includes("brindis") || txt.includes("salud") || hasClose) {
-        const r = el.getBoundingClientRect();
-        if (r.height > window.innerHeight * 0.96 && !hasClose && !meta.includes("modal")) continue;
-        scored.push({ el, area: r.width * r.height });
+      if (meta.includes("brindis") || meta.includes("toast") || txt.includes("brindis") || txt.includes("salud")) {
+        if (r.height > window.innerHeight * 0.96 && !meta.includes("modal")) continue;
+        return el;
       }
     }
-    scored.sort((a, b) => a.area - b.area);
-    return scored[0] ? scored[0].el : null;
+    return null;
   }
 
   function syncBrindisLetter() {
@@ -1824,7 +1806,6 @@
     document.querySelectorAll(".brindis-host-2027").forEach((h) => {
       if (h !== host) h.classList.remove("brindis-host-2027");
     });
-
     if (host) {
       host.classList.add("brindis-host-2027");
       if (box.parentElement !== host) host.appendChild(box);
@@ -1838,24 +1819,18 @@
     syncBrindisLetter();
   }
 
-  ["click", "pointerup", "touchend"].forEach((ev) => {
-    document.addEventListener(ev, () => {
-      setTimeout(run, 60);
-      setTimeout(run, 260);
-      setTimeout(run, 650);
-    }, true);
-  });
+  document.addEventListener("click", () => {
+    setTimeout(run, 80);
+    setTimeout(run, 300);
+  }, true);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", run, { once: true });
   } else {
     run();
   }
-
-  const obs = new MutationObserver(run);
-  obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "open"] });
 })();
 </script>
-<!-- /VIDEO_CLEAN_NEW_LETTER_2027 -->
+<!-- /VIDEO_CLEAN_SAFE_2027 -->
 </body>
 </html>
