@@ -835,7 +835,7 @@
         <p class="letter-salutation">Mi bella flor de cerezo,</p>
         <p class="letter-dedication">Te dedico esta canción hermosa iniciando el año.</p>
         <p>Quise abrir este 2027 dejándote estas líneas junto a este video, imaginando que tengo tu mano entre las mías mientras el cielo se llena de luces. Desde que llegaste, todo tiene un brillo distinto: tu risa me calma, tu voz me hace sentir en casa y cada momento contigo se me queda guardado como mi recuerdo favorito.</p>
-        <p>Cuando escucho <em>ILY Season</em> de ENHYPEN solo puedo pensar en ti y en esa etapa hermosa en la que el corazón ya no quiere guardarse nada. Me nace quererte sin prisas y sin miedos, dejarte claro que no eres una casualidad en mi vida, sino la persona que más quiero cuidar y ver sonreír.</p>
+        <p>Cuando escucho <em>Te dedico esta canción &lt;3</em> de ENHYPEN solo puedo pensar en ti y en esa etapa hermosa en la que el corazón ya no quiere guardarse nada. Me nace quererte sin prisas y sin miedos, dejarte claro que no eres una casualidad en mi vida, sino la persona que más quiero cuidar y ver sonreír.</p>
         <p>Hoy, frente a este año que apenas comienza, te hago una promesa sincera: voy a estar ahí cuando te falte el aire, a abrazarte fuerte en los días difíciles y a elegirte una y mil veces más, tanto en las risas como en los silencios. Que este 2027 nos encuentre siempre juntos, enamorados de lo que somos y cumpliendo sueños de la mano.</p>
         <p class="letter-sign">Tuyo siempre, con todo mi amor, Walther.</p>
       </div>
@@ -1608,25 +1608,23 @@
 })();
 </script>
 <!-- /AUTOPLAY_UNLOCK_2027 -->
-<!-- TOAST_LETTER_VIDEO_2027 -->
-<style id="toast-letter-video-2027">
-  /* Carta destacada dentro del brindis de medianoche */
+<!-- TOAST_LETTER_VIDEO_V2_2027 -->
+<style id="toast-letter-video-v2-2027">
   #brindis-carta-2027 {
     margin-top: 16px;
     padding: 18px 20px;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(46, 16, 101, 0.72), rgba(15, 10, 32, 0.96));
-    border: 1px solid rgba(245, 208, 122, 0.55);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(160deg, rgba(59, 7, 100, 0.82), rgba(15, 10, 32, 0.97));
+    border: 1px solid rgba(245, 208, 122, 0.65);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
     color: #faf5ff;
-    max-height: 48dvh;
+    max-height: 50dvh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     text-align: left;
-    line-height: 1.7;
+    line-height: 1.72;
     font-size: 1rem;
   }
-
   #brindis-carta-2027 .brindis-carta-firma {
     margin-top: 14px;
     color: #fde68a;
@@ -1635,67 +1633,80 @@
   }
 </style>
 
-<script id="toast-letter-video-js-2027">
+<script id="toast-letter-video-v2-js-2027">
 (function() {
-  const VIDEO_TITLE = "Te dedico esta canción <3";
+  const TARGET_TITLE = "Te dedico esta canción <3";
 
-  function renameVideoModalTitle() {
-    document.querySelectorAll('[role="dialog"] h1, [role="dialog"] h2, [role="dialog"] h3, .modal h1, .modal h2, .modal h3, .modal-title').forEach((el) => {
-      const txt = (el.textContent || "").trim();
-      if (/^ily\s*season$/i.test(txt)) {
-        el.textContent = VIDEO_TITLE;
+  function getLetterParagraphs() {
+    const nodes = Array.from(document.querySelectorAll("p, blockquote, .carta, .letter, [class*='carta'], [class*='letter']"));
+    const lines = [];
+    for (const el of nodes) {
+      if (el.closest("#brindis-carta-2027")) continue;
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (t.length >= 45 && !/ILY\s*season/i.test(t) && !/Te dedico esta canci/i.test(t)) {
+        lines.push(t);
       }
-    });
-  }
-
-  function extractLetterSource() {
-    const candidates = Array.from(document.querySelectorAll('[class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"], .modal-body p'));
-    const paras = candidates
-      .filter((el) => !el.closest("#brindis-carta-2027"))
-      .map((el) => (el.textContent || "").trim())
-      .filter((t) => t.length > 35 && !/ILY\s*season/i.test(t));
-
-    if (paras.length) {
-      return Array.from(new Set(paras)).slice(0, 6);
     }
+    const unique = Array.from(new Set(lines)).slice(0, 5);
+    if (unique.length) return unique;
     return [
       "Mi bella flor de cerezo, quise abrir este 2027 dejándote estas líneas junto a este video, imaginando que tengo tu mano entre las mías mientras el cielo se llena de luces.",
       "Desde que llegaste, todo tiene un brillo distinto: tu risa me calma, tu voz me hace sentir en casa y cada momento contigo se me queda guardado como mi recuerdo favorito."
     ];
   }
 
-  function injectLetterIntoBrindis() {
-    const brindisContainers = Array.from(document.querySelectorAll('[role="dialog"], .modal, .modal-content, [class*="brindis"], [id*="brindis"]'))
-      .filter((el) => /brindis/i.test(el.textContent || "") || /brindis/i.test(el.id || "") || /brindis/i.test(el.className || ""));
+  function updateTitles() {
+    const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walker.nextNode())) {
+      if (/^\s*ILY\s*season\s*$/i.test(n.nodeValue || "")) {
+        n.nodeValue = TARGET_TITLE;
+      }
+    }
+  }
 
-    const target = brindisContainers.find((el) => el.offsetParent !== null) || brindisContainers[0];
-    if (!target || target.querySelector("#brindis-carta-2027")) return;
+  function findBrindisHost() {
+    const all = Array.from(document.querySelectorAll("div, section, aside, dialog, [role='dialog']"));
+    const matches = all.filter((el) => {
+      if (el.id === "brindis-carta-2027") return false;
+      const r = el.getBoundingClientRect();
+      if (r.width < 180 || r.height < 120) return false;
+      const txt = (el.innerText || "").toLowerCase();
+      return txt.includes("brindis") || txt.includes("medianoche") || txt.includes("salud");
+    });
+    matches.sort((a, b) => (a.clientWidth * a.clientHeight) - (b.clientWidth * b.clientHeight));
+    return matches[0] || null;
+  }
+
+  function ensureLetterInBrindis() {
+    const host = findBrindisHost();
+    if (!host || host.querySelector("#brindis-carta-2027")) return;
 
     const box = document.createElement("div");
     box.id = "brindis-carta-2027";
-    const paras = extractLetterSource();
+    const paras = getLetterParagraphs();
     box.innerHTML =
       paras.map((line) => `<p style="margin:0 0 12px;color:#faf5ff;-webkit-text-fill-color:#faf5ff;">${line.replace(/</g, "&lt;")}</p>`).join("") +
       `<div class="brindis-carta-firma">Con todo mi cariño, Walther &lt;3</div>`;
-
-    target.appendChild(box);
+    host.appendChild(box);
   }
 
   function run() {
-    renameVideoModalTitle();
-    injectLetterIntoBrindis();
+    updateTitles();
+    ensureLetterInBrindis();
   }
 
+  document.addEventListener("click", () => setTimeout(run, 60), true);
+  document.addEventListener("click", () => setTimeout(run, 300), true);
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", run, { once: true });
   } else {
     run();
   }
-
-  const obs = new MutationObserver(run);
+  const obs = new MutationObserver(() => run());
   obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
-<!-- /TOAST_LETTER_VIDEO_2027 -->
+<!-- /TOAST_LETTER_VIDEO_V2_2027 -->
 </body>
 </html>
