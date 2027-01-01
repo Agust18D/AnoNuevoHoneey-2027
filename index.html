@@ -829,7 +829,7 @@
   <div class="modal-bg" id="video-modal" hidden>
     <div class="modal-box">
       <button class="modal-x" id="close-video" type="button">×</button>
-      <h2 style="margin-top:0;color:var(--gold-bright)">ILYseason</h2>
+      <h2 style="margin-top:0;color:var(--gold-bright)">Te dedico esta canción &lt;3</h2>
       <video poster="static/video/poster_ily.png" playsinline webkit-playsinline id="vid" controls style="width:100%;border-radius:12px;background:#000" src="static/video/ILYseason.mp4"></video>
       <div class="video-letter-box" id="video-letter">
         <p class="letter-salutation">Mi bella flor de cerezo,</p>
@@ -1608,5 +1608,94 @@
 })();
 </script>
 <!-- /AUTOPLAY_UNLOCK_2027 -->
+<!-- TOAST_LETTER_VIDEO_2027 -->
+<style id="toast-letter-video-2027">
+  /* Carta destacada dentro del brindis de medianoche */
+  #brindis-carta-2027 {
+    margin-top: 16px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(46, 16, 101, 0.72), rgba(15, 10, 32, 0.96));
+    border: 1px solid rgba(245, 208, 122, 0.55);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    color: #faf5ff;
+    max-height: 48dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    text-align: left;
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+
+  #brindis-carta-2027 .brindis-carta-firma {
+    margin-top: 14px;
+    color: #fde68a;
+    font-weight: 600;
+    text-align: right;
+  }
+</style>
+
+<script id="toast-letter-video-js-2027">
+(function() {
+  const VIDEO_TITLE = "Te dedico esta canción <3";
+
+  function renameVideoModalTitle() {
+    document.querySelectorAll('[role="dialog"] h1, [role="dialog"] h2, [role="dialog"] h3, .modal h1, .modal h2, .modal h3, .modal-title').forEach((el) => {
+      const txt = (el.textContent || "").trim();
+      if (/^ily\s*season$/i.test(txt)) {
+        el.textContent = VIDEO_TITLE;
+      }
+    });
+  }
+
+  function extractLetterSource() {
+    const candidates = Array.from(document.querySelectorAll('[class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"], .modal-body p'));
+    const paras = candidates
+      .filter((el) => !el.closest("#brindis-carta-2027"))
+      .map((el) => (el.textContent || "").trim())
+      .filter((t) => t.length > 35 && !/ILY\s*season/i.test(t));
+
+    if (paras.length) {
+      return Array.from(new Set(paras)).slice(0, 6);
+    }
+    return [
+      "Mi bella flor de cerezo, quise abrir este 2027 dejándote estas líneas junto a este video, imaginando que tengo tu mano entre las mías mientras el cielo se llena de luces.",
+      "Desde que llegaste, todo tiene un brillo distinto: tu risa me calma, tu voz me hace sentir en casa y cada momento contigo se me queda guardado como mi recuerdo favorito."
+    ];
+  }
+
+  function injectLetterIntoBrindis() {
+    const brindisContainers = Array.from(document.querySelectorAll('[role="dialog"], .modal, .modal-content, [class*="brindis"], [id*="brindis"]'))
+      .filter((el) => /brindis/i.test(el.textContent || "") || /brindis/i.test(el.id || "") || /brindis/i.test(el.className || ""));
+
+    const target = brindisContainers.find((el) => el.offsetParent !== null) || brindisContainers[0];
+    if (!target || target.querySelector("#brindis-carta-2027")) return;
+
+    const box = document.createElement("div");
+    box.id = "brindis-carta-2027";
+    const paras = extractLetterSource();
+    box.innerHTML =
+      paras.map((line) => `<p style="margin:0 0 12px;color:#faf5ff;-webkit-text-fill-color:#faf5ff;">${line.replace(/</g, "&lt;")}</p>`).join("") +
+      `<div class="brindis-carta-firma">Con todo mi cariño, Walther &lt;3</div>`;
+
+    target.appendChild(box);
+  }
+
+  function run() {
+    renameVideoModalTitle();
+    injectLetterIntoBrindis();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run, { once: true });
+  } else {
+    run();
+  }
+
+  const obs = new MutationObserver(run);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<!-- /TOAST_LETTER_VIDEO_2027 -->
 </body>
 </html>
