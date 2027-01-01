@@ -705,6 +705,53 @@
   }
 </style>
 <!-- /LETTER_AND_SPACING_2027 -->
+<!-- LETTER_FULL_FIX_2027 -->
+<style id="letter-full-fix-2027">
+  /* Carta completa legible sin cortes ni recortes en móvil */
+  [role="dialog"], .modal, .modal-content, .modal-dialog,
+  [class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"] {
+    max-height: 90dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  [role="dialog"] .modal-body,
+  .modal-body,
+  [class*="carta"] [class*="body"],
+  [class*="letter"] [class*="body"],
+  [class*="carta-texto"],
+  [class*="letter-text"] {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  [role="dialog"] p, [role="dialog"] span, [role="dialog"] div,
+  .modal p, .modal span, .modal div,
+  [class*="carta"] p, [class*="carta"] span,
+  [class*="letter"] p, [class*="letter"] span {
+    color: #f8f4ff !important;
+    -webkit-text-fill-color: #f8f4ff !important;
+    opacity: 1 !important;
+  }
+
+  @media (max-width: 768px) {
+    [role="dialog"], .modal-content {
+      width: calc(100% - 16px) !important;
+      margin: 12px auto !important;
+      padding: 14px !important;
+      border-radius: 20px !important;
+    }
+
+    [role="dialog"] video, .modal video {
+      max-height: 30dvh !important;
+      width: 100% !important;
+      object-fit: cover !important;
+      border-radius: 14px !important;
+    }
+  }
+</style>
+<!-- /LETTER_FULL_FIX_2027 -->
 </head>
 <body>
   <div id="galaxy-intro" aria-hidden="true">
