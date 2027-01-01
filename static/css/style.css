@@ -454,3 +454,61 @@ textarea { resize: none; min-height: 54px; }
     max-height: 34vh !important;
   }
 }
+
+
+/* MOBILE_LANTERN_CAPSULE_2027 */
+@media (max-width: 768px) {
+  .panels-grid,
+  .panels,
+  .layout-panels,
+  .cards-row,
+  main .content-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+    padding: 0 12px 28px !important;
+    align-items: stretch !important;
+  }
+
+  .lantern-panel,
+  .capsule-panel,
+  .panel-linterna,
+  .panel-capsula,
+  [class*="linterna"],
+  [class*="capsula"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 20px !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .lantern-panel input,
+  .lantern-panel textarea,
+  .lantern-panel select,
+  [class*="linterna"] input,
+  [class*="linterna"] textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+    border-radius: 12px !important;
+  }
+
+  .capsule-list,
+  .capsula-lista,
+  .deseos-lista,
+  [class*="capsula"] .lista,
+  [class*="capsula"] ul {
+    max-height: 42vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 4px;
+  }
+
+  .lantern-panel button,
+  [class*="linterna"] button[type="submit"] {
+    min-height: 46px;
+    border-radius: 14px !important;
+    margin-top: 6px;
+  }
+}
