@@ -1535,5 +1535,78 @@
 })();
 </script>
 <!-- /FINAL_MODAL_AND_DRAWER_2027 -->
+<!-- AUTOPLAY_UNLOCK_2027 -->
+<script id="autoplay-unlock-2027">
+(function() {
+  const AUDIO_SRC = "static/audio/Instrumental.mp3";
+  let audio = document.querySelector("audio");
+
+  if (!audio) {
+    audio = document.createElement("audio");
+    audio.id = "bg-music-2027";
+    audio.src = AUDIO_SRC;
+    audio.loop = true;
+    audio.preload = "auto";
+    document.body.appendChild(audio);
+  } else {
+    audio.loop = true;
+    audio.preload = "auto";
+    const srcAttr = audio.getAttribute("src") || "";
+    if (!srcAttr || srcAttr.startsWith("/static/")) {
+      audio.setAttribute("src", AUDIO_SRC);
+    }
+  }
+
+  function syncAudioButtons() {
+    const playing = !audio.paused && !audio.muted;
+    document.querySelectorAll("button").forEach((btn) => {
+      const txt = (btn.textContent || "").trim();
+      if (/audio\s*:/i.test(txt)) {
+        btn.textContent = txt.replace(/audio\s*:\s*(on|off)/i, playing ? "Audio: ON" : "Audio: OFF");
+      }
+    });
+  }
+
+  async function tryStartAudio() {
+    try {
+      audio.muted = false;
+      audio.volume = 0.85;
+      await audio.play();
+      syncAudioButtons();
+      return true;
+    } catch (_) {
+      try {
+        audio.muted = true;
+        await audio.play();
+      } catch (_) {}
+      syncAudioButtons();
+      return false;
+    }
+  }
+
+  function unlockOnFirstGesture() {
+    audio.muted = false;
+    audio.volume = 0.85;
+    audio.play().then(syncAudioButtons).catch(syncAudioButtons);
+    ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+      window.removeEventListener(ev, unlockOnFirstGesture, true);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", tryStartAudio, { once: true });
+  } else {
+    tryStartAudio();
+  }
+
+  ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+    window.addEventListener(ev, unlockOnFirstGesture, { capture: true, passive: true });
+  });
+
+  audio.addEventListener("play", syncAudioButtons);
+  audio.addEventListener("pause", syncAudioButtons);
+})();
+</script>
+<!-- /AUTOPLAY_UNLOCK_2027 -->
 </body>
 </html>
