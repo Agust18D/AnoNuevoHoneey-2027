@@ -623,23 +623,40 @@
     }
 
   </style>
-<!-- READABILITY_2027 -->
-<style id="readability-2027">
-  /* Carta, modales y paneles legibles en escritorio y celular */
-  [class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"],
-  .modal-content, .modal-card, .modal-dialog, .dialog, .popup,
-  [role="dialog"], .overlay-card {
-    background: rgba(14, 10, 28, 0.96) !important;
-    background-image: none !important;
-    color: #f8f5ff !important;
-    border: 1px solid rgba(245, 208, 122, 0.45) !important;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+<!-- LETTER_AND_SPACING_2027 -->
+<style id="letter-and-spacing-2027">
+  /* Carta ILYseason: alto contraste real en todos los párrafos */
+  [role="dialog"],
+  [role="dialog"] *,
+  .modal, .modal *,
+  .modal-content, .modal-content *,
+  .modal-body, .modal-body *,
+  [class*="carta"], [class*="carta"] *,
+  [class*="letter"], [class*="letter"] *,
+  [id*="carta"], [id*="carta"] *,
+  [id*="letter"], [id*="letter"] * {
+    color: #f8f4ff !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #f8f4ff !important;
   }
 
-  [class*="carta"] *, [class*="letter"] *, [id*="carta"] *, [id*="letter"] *,
-  [role="dialog"] *, .modal-content *, .modal-card * {
-    color: #f8f5ff !important;
-    text-shadow: none !important;
+  [role="dialog"] p,
+  .modal p,
+  .modal-body p,
+  [class*="carta"] p,
+  [class*="letter"] p {
+    font-size: 1.02rem !important;
+    line-height: 1.65 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  [role="dialog"],
+  .modal-content,
+  [class*="carta-box"],
+  [class*="letter-box"] {
+    background: rgba(14, 9, 28, 0.96) !important;
+    border: 1px solid rgba(245, 208, 122, 0.45) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72) !important;
   }
 
   @media (max-width: 768px) {
@@ -647,15 +664,17 @@
       overflow-x: hidden !important;
     }
 
+    /* Bajar un poco Lanzar linterna para mostrar más galaxia */
     form,
-    [class*="lantern"], [class*="linterna"],
-    [class*="capsula"], [class*="capsule"],
-    .card, .panel, .box {
-      background: rgba(16, 11, 34, 0.92) !important;
+    [class*="lantern"],
+    [class*="linterna"],
+    [class*="panel-linterna"] {
+      margin-top: 84px !important;
+      margin-bottom: 34px !important;
+      background: rgba(15, 10, 32, 0.88) !important;
       background-image: none !important;
       border: 1px solid rgba(216, 180, 254, 0.35) !important;
-      border-radius: 20px !important;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+      border-radius: 22px !important;
     }
 
     form::before, form::after,
@@ -665,20 +684,27 @@
       content: none !important;
     }
 
-    [class*="capsula"], [class*="capsule"] {
-      margin-top: 22px !important;
-      margin-bottom: 28px !important;
+    /* Bajar aún más Cápsula del cielo */
+    [class*="capsula"],
+    [class*="capsule"] {
+      margin-top: 56px !important;
+      margin-bottom: 48px !important;
+      background: rgba(15, 10, 32, 0.88) !important;
+      background-image: none !important;
+      border: 1px solid rgba(216, 180, 254, 0.32) !important;
+      border-radius: 20px !important;
     }
 
     input, textarea, select {
       font-size: 16px !important;
-      color: #f8f5ff !important;
-      background: rgba(9, 6, 20, 0.85) !important;
-      border-color: rgba(233, 213, 255, 0.32) !important;
+      color: #f8f4ff !important;
+      -webkit-text-fill-color: #f8f4ff !important;
+      background: rgba(9, 6, 20, 0.88) !important;
+      border-color: rgba(233, 213, 255, 0.35) !important;
     }
   }
 </style>
-<!-- /READABILITY_2027 -->
+<!-- /LETTER_AND_SPACING_2027 -->
 </head>
 <body>
   <div id="galaxy-intro" aria-hidden="true">
