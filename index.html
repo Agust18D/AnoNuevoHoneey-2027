@@ -1323,9 +1323,6 @@
 </style>
 <button id="btn-panel-2027" type="button">🏮 Linterna y cápsula</button>
 <script>(function(){const b=document.getElementById("btn-panel-2027");if(b)b.addEventListener("click",()=>{const o=document.body.classList.toggle("panel-2027-open");b.textContent=o?"✕ Cerrar linterna y cápsula":"🏮 Linterna y cápsula";});})();</script>
-<!-- AUDIO_BG_2027 -->
-<audio id="bgm-2027" src="./static/audio/Instrumental.mp3" preload="auto" loop playsinline></audio>
-<!-- /AUDIO_BG_2027 -->
 <!-- LINTERNA_CAPSULA_2027 -->
 <style id="linterna-capsula-2027-css">
   .lc-modal-backdrop {
@@ -1598,5 +1595,110 @@
   obs.observe(backdrop, { attributes: true, attributeFilter: ["hidden"] });
 })();
 </script>
+<!-- BGM_FORCE_2027 -->
+<audio id="bgm-2027" src="./static/audio/Instrumental.mp3" preload="auto" loop playsinline></audio>
+<script id="bgm-force-2027-js">
+(function () {
+  const audio = document.getElementById("bgm-2027");
+  if (!audio) return;
+
+  const sources = [
+    "./static/audio/Instrumental.mp3",
+    "static/audio/Instrumental.mp3",
+    "https://agust18d.github.io/AnoNuevoHoneey-2027/static/audio/Instrumental.mp3"
+  ];
+  let srcIdx = 0;
+  let mutedByUser = false;
+
+  const vid = document.getElementById("vid") || document.getElementById("ny-video") || document.querySelector("video");
+  const audioBtn = document.getElementById("btn-audio") || document.querySelector("[id*='audio'], [data-audio]");
+
+  function syncBtn() {
+    if (!audioBtn) return;
+    const playing = !mutedByUser && !audio.paused;
+    audioBtn.textContent = playing ? "🔊 Audio: ON" : "🔇 Audio: OFF";
+    audioBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+  }
+
+  async function tryPlayBgm(forceUnmute) {
+    if (forceUnmute) mutedByUser = false;
+    if (mutedByUser) return;
+    if (vid && !vid.paused) return;
+
+    audio.muted = false;
+    audio.volume = 0.85;
+
+    try {
+      await audio.play();
+      syncBtn();
+      return;
+    } catch (_) {}
+
+    // Reintentar con Web Audio API desbloqueada si el reproductor nativo fue bloqueado
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        if (!window.__honeeyAudioCtx) window.__honeeyAudioCtx = new AudioCtx();
+        if (window.__honeeyAudioCtx.state === "suspended") {
+          await window.__honeeyAudioCtx.resume();
+        }
+      }
+      await audio.play();
+    } catch (_) {}
+    syncBtn();
+  }
+
+  audio.addEventListener("error", () => {
+    srcIdx += 1;
+    if (srcIdx < sources.length) {
+      audio.src = sources[srcIdx];
+      audio.load();
+      if (!mutedByUser) tryPlayBgm(false);
+    }
+  });
+
+  audio.addEventListener("play", syncBtn);
+  audio.addEventListener("pause", syncBtn);
+
+  if (audioBtn) {
+    audioBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (audio.paused) {
+        tryPlayBgm(true);
+      } else {
+        mutedByUser = true;
+        audio.pause();
+        syncBtn();
+      }
+    }, true);
+  }
+
+  if (vid) {
+    vid.addEventListener("play", () => {
+      audio.pause();
+      syncBtn();
+    });
+    vid.addEventListener("ended", () => {
+      if (!mutedByUser) tryPlayBgm(false);
+    });
+  }
+
+  const onGesture = () => {
+    tryPlayBgm(false);
+  };
+  ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+    window.addEventListener(ev, onGesture, { passive: true });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !mutedByUser) tryPlayBgm(false);
+  });
+
+  tryPlayBgm(false);
+  setTimeout(() => tryPlayBgm(false), 600);
+})();
+</script>
+<!-- /BGM_FORCE_2027 -->
 </body>
 </html>
