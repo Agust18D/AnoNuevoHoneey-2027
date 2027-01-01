@@ -623,6 +623,67 @@
     }
 
   </style>
+<!-- MOBILE_OVERRIDE_2027 -->
+<style id="mobile-override-2027">
+@media (max-width: 768px) {
+  body, main, .app, .scene, .container {
+    overflow-x: hidden !important;
+  }
+
+  /* Apagar fondos naranjas/cobrizos en tarjetas y contenedores de formulario */
+  form,
+  section:has(textarea),
+  div:has(> form),
+  [class*="lantern"],
+  [class*="linterna"],
+  [class*="card"],
+  [class*="panel"],
+  [class*="box"] {
+    background-image: none !important;
+  }
+
+  form,
+  [class*="lantern-card"],
+  [class*="linterna-card"],
+  [class*="panel-linterna"] {
+    background: rgba(18, 12, 36, 0.84) !important;
+    border: 1px solid rgba(216, 180, 254, 0.35) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+    border-radius: 22px !important;
+    padding: 18px 16px !important;
+    margin: 18px auto 24px !important;
+    width: calc(100% - 24px) !important;
+    max-width: 460px !important;
+  }
+
+  form::before,
+  form::after,
+  [class*="lantern"]::before,
+  [class*="lantern"]::after,
+  [class*="linterna"]::before,
+  [class*="linterna"]::after {
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Separación limpia entre Lanzar linterna y Cápsula del cielo */
+  [class*="capsula"],
+  [class*="capsule"] {
+    margin-top: 24px !important;
+    margin-bottom: 32px !important;
+    background: rgba(18, 12, 36, 0.82) !important;
+    border: 1px solid rgba(216, 180, 254, 0.28) !important;
+    border-radius: 20px !important;
+  }
+
+  input, textarea, select {
+    font-size: 16px !important;
+    background: rgba(10, 7, 22, 0.72) !important;
+    border-color: rgba(233, 213, 255, 0.25) !important;
+  }
+}
+</style>
+<!-- /MOBILE_OVERRIDE_2027 -->
 </head>
 <body>
   <div id="galaxy-intro" aria-hidden="true">
