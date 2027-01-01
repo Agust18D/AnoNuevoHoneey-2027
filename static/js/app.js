@@ -141,8 +141,8 @@ function drawIdenticalCast(now) {
 
 const canvas = document.getElementById("sky-canvas");
 const ctx = canvas ? canvas.getContext("2d") : null;
-const AUDIO_SRC = "/static/audio/Instrumental.mp3";
-const VIDEO_SRC = "/static/video/ILYseason.mp4";
+const AUDIO_SRC = "static/audio/Instrumental.mp3";
+const VIDEO_SRC = "static/video/ILYseason.mp4";
 
 let w = window.innerWidth, h = window.innerHeight;
 let sceneCache = null;
