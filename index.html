@@ -390,6 +390,13 @@
       <button class="modal-x" id="close-toast" type="button">×</button>
       <h2 style="margin-top:0;color:var(--gold-bright)">Brindis de medianoche</h2>
       <p>Por un 2027 lleno de calma, música, salud y deseos cumplidos.</p>
+    
+      <div id="brindis-carta-2027" style="margin-top:14px;padding:16px 18px;border-radius:14px;background:rgba(20,13,42,0.95);border:1px solid rgba(245,211,142,0.55);color:#faf5ff;max-height:48dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;line-height:1.68;font-size:0.98rem;">
+        <p style="margin:0 0 10px;color:#faf5ff;-webkit-text-fill-color:#faf5ff;">Mi bella flor de cerezo, entrar a este 2027 sabiendo que existes ya es mi mejor regalo. No hace falta que todo sea perfecto mientras tengamos ganas de cuidarnos y de volver a buscarnos.</p>
+        <p style="margin:0 0 10px;color:#faf5ff;-webkit-text-fill-color:#faf5ff;">Me encanta la paz que me deja tu voz, la forma en que iluminas hasta los días más cansados y cómo cada detalle contigo se vuelve un lugar seguro al que siempre quiero regresar.</p>
+        <p style="margin:0 0 10px;color:#faf5ff;-webkit-text-fill-color:#faf5ff;">Ojalá este año te regale mañanas tranquilas, música que te haga sonreír sin avisar, metas cumplidas y cero pesos que cargues sola; aquí voy a estar, cerquita, acompañándote.</p>
+        <p style="margin:0;text-align:right;color:#fde68a;-webkit-text-fill-color:#fde68a;font-weight:600;">Con todo mi cariño, Walther &lt;3</p>
+      </div>
     </div>
   </div>
 
@@ -721,5 +728,45 @@
 })();
 </script>
 <!-- /HONEEY_2027_COMPLETE -->
+<!-- MOBILE_DRAWER_TOAST_2027 -->
+<style>
+  #btn-panel-2027 { display: none; }
+  @media (max-width: 768px) {
+    body:not(.panel-2027-open) .panel,
+    body:not(.panel-2027-open) .composer,
+    body:not(.panel-2027-open) .capsule-card,
+    body:not(.panel-2027-open) #wish-panel,
+    body:not(.panel-2027-open) #capsule-panel {
+      display: none !important;
+    }
+    #btn-panel-2027 {
+      display: inline-flex;
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 900;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(245,211,142,0.65);
+      background: rgba(34,17,66,0.96);
+      color: #fff7ed;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    #toast-modal .modal-box { max-height: 88dvh; overflow-y: auto; }
+  }
+</style>
+<button id="btn-panel-2027" type="button">🏮 Linterna y cápsula</button>
+<script>
+  (function() {
+    const b = document.getElementById("btn-panel-2027");
+    if (b) b.addEventListener("click", () => {
+      const open = document.body.classList.toggle("panel-2027-open");
+      b.textContent = open ? "✕ Cerrar linterna y cápsula" : "🏮 Linterna y cápsula";
+    });
+  })();
+</script>
+<!-- /MOBILE_DRAWER_TOAST_2027 -->
 </body>
 </html>
