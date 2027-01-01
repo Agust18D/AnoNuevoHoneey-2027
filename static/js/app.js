@@ -505,3 +505,27 @@ document.getElementById("wish-form")?.addEventListener("submit", async (e) => {
   if (r.ok) { e.target.reset(); lanterns.push({ x: w * 0.62, y: h * 0.68, vy: -0.34, phase: Math.random() * 6 }); salvoFuegos(7); showToast("Linterna enviada para " + payload.dedicado_a); loadWishes(); }
 });
 loadWishes();
+
+
+/* MOBILE_PERF_2027 */
+(function() {
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") || window.innerWidth <= 768;
+  if (isMobile) {
+    const origDpr = window.devicePixelRatio || 1;
+    Object.defineProperty(window, "devicePixelRatio", {
+      configurable: true,
+      get: () => Math.min(origDpr, 1.5)
+    });
+  }
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-close-video], .close-video, .modal-close");
+    const vid = document.querySelector("video");
+    if (btn && vid) {
+      vid.pause();
+    }
+  }, true);
+  const vid = document.querySelector("video");
+  if (vid && isMobile) {
+    vid.preload = "none";
+  }
+})();
