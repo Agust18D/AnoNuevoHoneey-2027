@@ -334,22 +334,6 @@
     }
   </style>
 
-<style id="honeey-2027-minimal">
-  @media (max-width: 768px) {
-    body { overflow-x: hidden; }
-    [role="dialog"], .modal, .modal-content {
-      max-height: 90dvh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    [role="dialog"] p, .modal p, .modal-body p {
-      color: #f8f4ff !important;
-      -webkit-text-fill-color: #f8f4ff !important;
-      opacity: 1 !important;
-    }
-  }
-</style>
-
 </head>
 <body>
   <canvas id="sky-canvas"></canvas>
@@ -413,7 +397,7 @@
     <div class="modal-box">
       <button class="modal-x" id="close-video" type="button">×</button>
       <h2 style="margin-top:0;color:var(--gold-bright)">Te dedico esta canción &lt;3</h2>
-      <video id="vid" controls style="width:100%;border-radius:12px;background:#000" src="./static/video/ILYseason.mp4"></video>
+      <video playsinline webkit-playsinline preload="metadata" id="vid" controls style="width:100%;border-radius:12px;background:#000" src="./static/video/ILYseason.mp4"></video>
     </div>
   </div>
 
@@ -578,5 +562,164 @@
     document.getElementById("btn-video").onclick = () => { bgm.pause(); vidM.hidden = false; vid.play().catch(()=>{}); };
     document.getElementById("close-video").onclick = () => { vid.pause(); vidM.hidden = true; };
   </script>
+<!-- HONEEY_2027_COMPLETE -->
+<style id="honeey-2027-complete-css">
+  .carta-brindis-box-2027 {
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(59, 7, 100, 0.85), rgba(15, 10, 32, 0.97));
+    border: 1px solid rgba(245, 208, 122, 0.6);
+    color: #faf5ff;
+    max-height: 44dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    line-height: 1.68;
+    font-size: 0.98rem;
+  }
+  .carta-brindis-box-2027 p {
+    margin: 0 0 10px;
+    color: #faf5ff !important;
+    -webkit-text-fill-color: #faf5ff !important;
+    opacity: 1 !important;
+  }
+  .carta-brindis-firma-2027 {
+    margin-top: 10px;
+    text-align: right;
+    color: #fde68a;
+    font-weight: 600;
+  }
+
+  #btn-linterna-capsula-2027 {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Despejar galaxia en móvil: ocultar paneles hasta tocar el botón */
+    body:not(.panels-open-2027) form,
+    body:not(.panels-open-2027) [class*="linterna"],
+    body:not(.panels-open-2027) [class*="lantern"],
+    body:not(.panels-open-2027) [class*="capsula"],
+    body:not(.panels-open-2027) [class*="capsule"] {
+      display: none !important;
+    }
+
+    body.panels-open-2027 form,
+    body.panels-open-2027 [class*="linterna"],
+    body.panels-open-2027 [class*="lantern"],
+    body.panels-open-2027 [class*="capsula"],
+    body.panels-open-2027 [class*="capsule"] {
+      display: block !important;
+      width: calc(100% - 24px) !important;
+      max-width: 460px !important;
+      margin: 16px auto 22px !important;
+      background: rgba(16, 11, 34, 0.92) !important;
+      background-image: none !important;
+      border: 1px solid rgba(216, 180, 254, 0.35) !important;
+      border-radius: 20px !important;
+    }
+
+    #btn-linterna-capsula-2027 {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 9000;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 208, 122, 0.65);
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.95), rgba(15, 10, 32, 0.97));
+      color: #fff7ed;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+    }
+
+    [role="dialog"], .modal, .modal-content {
+      max-height: 90dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    [role="dialog"] p, .modal p, .modal-body p {
+      color: #f8f4ff !important;
+      -webkit-text-fill-color: #f8f4ff !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script id="honeey-2027-complete-js">
+(function() {
+  const VIDEO_TITLE = "Te dedico esta canción <3";
+  const CARTA_LINES = ["Mi bella flor de cerezo, entrar a este 2027 sabiendo que existes ya es mi mejor regalo. No hace falta que todo sea perfecto mientras tengamos ganas de cuidarnos y de volver a buscarnos.", "Me encanta la paz que me deja tu voz, la forma en que iluminas hasta los días más cansados y cómo cada detalle contigo se vuelve un lugar seguro al que siempre quiero regresar.", "Ojalá este año te regale mañanas tranquilas, música que te haga sonreír sin avisar, metas cumplidas y cero pesos que cargues sola; aquí voy a estar, cerquita, acompañándote.", "Brindemos por lo que ya vivimos, por lo que estamos construyendo y por todas las noches que nos faltan por mirar al cielo."];
+
+  function setupToggleButton() {
+    if (document.getElementById("btn-linterna-capsula-2027")) return;
+    const btn = document.createElement("button");
+    btn.id = "btn-linterna-capsula-2027";
+    btn.type = "button";
+    btn.textContent = "🏮 Linterna y cápsula";
+    btn.addEventListener("click", function() {
+      const open = document.body.classList.toggle("panels-open-2027");
+      btn.textContent = open ? "✕ Cerrar linterna y cápsula" : "🏮 Linterna y cápsula";
+      if (open) {
+        const target = document.querySelector('form, [class*="linterna"], [class*="lantern"]');
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    document.body.appendChild(btn);
+  }
+
+  function syncModals() {
+    // 1. Título del modal de video + quitar carta pegada dentro del video
+    document.querySelectorAll('[role="dialog"], .modal, .modal-content').forEach((dlg) => {
+      const hasVideo = !!dlg.querySelector("video");
+      const text = (dlg.innerText || "").toLowerCase();
+
+      if (hasVideo) {
+        dlg.querySelectorAll("h1, h2, h3, h4, .modal-title").forEach((h) => {
+          if (/ily\s*season|video/i.test((h.textContent || "").trim())) {
+            h.textContent = VIDEO_TITLE;
+          }
+        });
+        dlg.querySelectorAll('[class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"]').forEach((el) => {
+          el.style.display = "none";
+        });
+        return;
+      }
+
+      // 2. Carta solo dentro del brindis de medianoche abierto
+      const isBrindis = /brindis|medianoche|salud/.test(text) || /brindis/.test((dlg.id + " " + dlg.className).toLowerCase());
+      if (isBrindis && !dlg.querySelector(".carta-brindis-box-2027")) {
+        const box = document.createElement("div");
+        box.className = "carta-brindis-box-2027";
+        box.innerHTML =
+          CARTA_LINES.map((line) => `<p>${line}</p>`).join("") +
+          `<div class="carta-brindis-firma">Con todo mi cariño, Walther &lt;3</div>`;
+        dlg.appendChild(box);
+      }
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", function() {
+    setupToggleButton();
+    setTimeout(syncModals, 150);
+  });
+
+  document.addEventListener("click", function() {
+    setTimeout(syncModals, 120);
+    setTimeout(syncModals, 450);
+  }, true);
+})();
+</script>
+<!-- /HONEEY_2027_COMPLETE -->
 </body>
 </html>
