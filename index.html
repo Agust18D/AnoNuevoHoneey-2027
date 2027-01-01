@@ -1323,12 +1323,13 @@
 </style>
 <button id="btn-panel-2027" type="button">🏮 Linterna y cápsula</button>
 <script>(function(){const b=document.getElementById("btn-panel-2027");if(b)b.addEventListener("click",()=>{const o=document.body.classList.toggle("panel-2027-open");b.textContent=o?"✕ Cerrar linterna y cápsula":"🏮 Linterna y cápsula";});})();</script>
+<!-- AUDIO_BG_2027 -->
+<audio id="bgm-2027" src="./static/audio/Instrumental.mp3" preload="auto" loop playsinline></audio>
+<!-- /AUDIO_BG_2027 -->
 
 <!-- LINTERNA_CAPSULA_2027 -->
 <style id="linterna-capsula-2027-css">
-  #btn-linterna-capsula {
-    display: none;
-  }
+  #btn-linterna-capsula { display: none !important; }
   @media (max-width: 768px) {
     body:not(.lc-open) .panel,
     body:not(.lc-open) .composer,
@@ -1337,15 +1338,8 @@
     body:not(.lc-open) #capsule-panel {
       display: none !important;
     }
-    body.lc-open .panel,
-    body.lc-open .composer,
-    body.lc-open .capsule-card,
-    body.lc-open #wish-panel,
-    body.lc-open #capsule-panel {
-      display: block !important;
-    }
     #btn-linterna-capsula {
-      display: inline-flex;
+      display: inline-flex !important;
       align-items: center;
       gap: 8px;
       position: fixed;
@@ -1360,13 +1354,8 @@
       color: #fff7ed;
       font-weight: 600;
       font-size: 14px;
-      letter-spacing: 0.01em;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(192, 132, 252, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
       cursor: pointer;
-    }
-    #toast-modal .modal-box {
-      max-height: 88dvh;
-      overflow-y: auto;
     }
   }
 </style>
@@ -1374,22 +1363,60 @@
 <script id="linterna-capsula-2027-js">
 (function () {
   const btn = document.getElementById("btn-linterna-capsula");
-  if (!btn) return;
-
-  function setState(open) {
-    document.body.classList.toggle("lc-open", open);
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.textContent = open ? "✕ Cerrar linterna y cápsula" : "🏮 Linterna y cápsula";
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const open = document.body.classList.toggle("lc-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "✕ Cerrar linterna y cápsula" : "🏮 Linterna y cápsula";
+    });
   }
 
-  btn.addEventListener("click", () => {
-    const next = !document.body.classList.contains("lc-open");
-    setState(next);
-    if (next) {
-      const target = document.querySelector(".panel, .composer, #wish-panel, .capsule-card, #capsule-panel");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  });
+  const audio = document.getElementById("bgm-2027");
+  const vid = document.getElementById("vid") || document.getElementById("ny-video");
+  const audioBtn = document.getElementById("btn-audio");
+  let mutedByUser = false;
+
+  function syncAudioBtn() {
+    if (!audioBtn) return;
+    audioBtn.textContent = (!mutedByUser && audio && !audio.paused) ? "🔊 Audio: ON" : "🔇 Audio: OFF";
+  }
+
+  async function tryPlay() {
+    if (!audio || mutedByUser) return;
+    if (vid && !vid.paused) return;
+    try {
+      audio.volume = 0.55;
+      await audio.play();
+    } catch (_) {}
+    syncAudioBtn();
+  }
+
+  if (audioBtn && audio) {
+    audioBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (audio.paused) {
+        mutedByUser = false;
+        tryPlay();
+      } else {
+        mutedByUser = true;
+        audio.pause();
+        syncAudioBtn();
+      }
+    }, true);
+  }
+
+  if (vid && audio) {
+    vid.addEventListener("play", () => audio.pause());
+  }
+
+  const unlock = () => {
+    tryPlay();
+    window.removeEventListener("pointerdown", unlock);
+    window.removeEventListener("keydown", unlock);
+  };
+  window.addEventListener("pointerdown", unlock, { passive: true });
+  window.addEventListener("keydown", unlock, { passive: true });
+  tryPlay();
 })();
 </script>
 <!-- /LINTERNA_CAPSULA_2027 -->
