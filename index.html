@@ -142,7 +142,7 @@
       <h1>Feliz 2027,<span>mi bella flor de cerezo</span></h1>
       <div class="hero-actions">
         <button class="btn primary" id="btn-salva" type="button">Fuegos artificiales</button>
-        <button class="btn" id="btn-audio" type="button">?? Audio: OFF</button>
+        <button class="btn" id="btn-audio" type="button">🔊 Audio: OFF</button>
         <button class="btn" id="btn-video" type="button">Video</button>
         <button class="btn" id="btn-brindis" type="button">Brindis de medianoche</button>
         <button class="btn" id="btn-toggle-panels" type="button">Ocultar paneles</button>
@@ -153,15 +153,15 @@
       <form class="drawer-panel" id="wish-form">
         <h2>Lanzar linterna <span class="pill">Libre</span></h2>
         <label>De parte de <input id="wish-autor" required placeholder="Escribe tu nombre" /></label>
-        <label>Para <input id="wish-para" required placeholder="?Para qui?n es?" /></label>
-        <label>Categor?a <input id="wish-cat" placeholder="Deseo" /></label>
+        <label>Para <input id="wish-para" required placeholder="¿Para qui?n es?" /></label>
+        <label>Categoría <input id="wish-cat" placeholder="Deseo" /></label>
         <label>Tu deseo <textarea id="wish-msg" maxlength="280" required placeholder="Escribe tu deseo para 2027..."></textarea></label>
         <button class="btn primary full" type="submit">Soltar linterna</button>
       </form>
 
       <div class="drawer-panel">
-        <h2>C?psula del cielo <span class="pill" id="wish-count">0 deseos</span></h2>
-        <div class="wish-list" id="wish-list"><div class="wish-item">A?n no hay deseos aqu?.</div></div>
+        <h2>Cápsula del cielo <span class="pill" id="wish-count">0 deseos</span></h2>
+        <div class="wish-list" id="wish-list"><div class="wish-item">Aún no hay deseos aqu?.</div></div>
       </div>
     </section>
   </main>
@@ -184,7 +184,7 @@
   </div>
 
   <div class="sky-toast" id="sky-toast" hidden></div>
-  <audio id="bg-music" src="/static/audio/Instrumental.mp3" loop preload="auto"></audio>
+  <audio id="bg-music" src="static/audio/Instrumental.mp3" loop preload="auto"></audio>
 
   <script>
     const AUDIO_SRC = "/static/audio/Instrumental.mp3";
@@ -272,7 +272,7 @@
       }
     }
     function launchRocket(tx = null) {
-      rockets.push({ x: tx ?? w * (0.52 + Math.random() * 0.4), y: h * 0.68, vy: -(4.8 + Math.random() * 1.4), ty: h * (0.15 + Math.random() * 0.2), pal: ["#ffe7a3", "#ff9ec4", "#e2b8ff"] });
+      rockets.push({ x: tx 🔊 w * (0.52 + Math.random() * 0.4), y: h * 0.68, vy: -(4.8 + Math.random() * 1.4), ty: h * (0.15 + Math.random() * 0.2), pal: ["#ffe7a3", "#ff9ec4", "#e2b8ff"] });
     }
     function salvoFuegos(rounds = 8) {
       explode(w * 0.72, h * 0.24);
@@ -337,11 +337,11 @@
     const videoModal = document.getElementById("video-modal"), nyVideo = document.getElementById("ny-video");
     bgMusic.volume = 0.45;
     btnAudio.onclick = async () => {
-      if (bgMusic.paused) { userMuted = false; try { await bgMusic.play(); btnAudio.textContent = "?? Audio: ON"; } catch (_) { showToast("Revisa static/audio/instrumental.mp3"); } }
-      else { userMuted = true; bgMusic.pause(); btnAudio.textContent = "?? Audio: OFF"; }
+      if (bgMusic.paused) { userMuted = false; try { await bgMusic.play(); btnAudio.textContent = "🔊 Audio: ON"; } catch (_) { showToast("Revisa static/audio/instrumental.mp3"); } }
+      else { userMuted = true; bgMusic.pause(); btnAudio.textContent = "🔊 Audio: OFF"; }
     };
     addEventListener("pointerdown", () => {
-      if (!userMuted && bgMusic.paused && videoModal.hidden) bgMusic.play().then(() => { btnAudio.textContent = "?? Audio: ON"; }).catch(() => {});
+      if (!userMuted && bgMusic.paused && videoModal.hidden) bgMusic.play().then(() => { btnAudio.textContent = "🔊 Audio: ON"; }).catch(() => {});
     }, { once: true });
 
     document.getElementById("btn-salva").onclick = () => salvoFuegos(9);
@@ -367,7 +367,7 @@
         const r = await fetch("/api/deseos"); const d = await r.json();
         const items = Array.isArray(d.deseos) ? d.deseos : [];
         count.textContent = `${items.length} deseos`;
-        list.innerHTML = items.length ? items.map(w => `<div class="wish-item"><strong>${esc(w.autor)} ? ${esc(w.dedicado_a)}:</strong> ${esc(w.mensaje)}</div>`).join("") : `<div class="wish-item">A?n no hay deseos aqu?.</div>`;
+        list.innerHTML = items.length ? items.map(w => `<div class="wish-item"><strong>${esc(w.autor)} ? ${esc(w.dedicado_a)}:</strong> ${esc(w.mensaje)}</div>`).join("") : `<div class="wish-item">Aún no hay deseos aqu?.</div>`;
       } catch (_) {}
     }
     document.getElementById("wish-form").onsubmit = async e => {
