@@ -1,0 +1,114 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="skyGrad" cx="50%" cy="35%" r="80%">
+      <stop offset="0%" stop-color="#1a1240"/>
+      <stop offset="55%" stop-color="#0b1026"/>
+      <stop offset="100%" stop-color="#040611"/>
+    </radialGradient>
+    <radialGradient id="fwGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#ffd166" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fwRose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe0ef" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#ff7aa2" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ff7aa2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fwViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f3e0ff" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#b57bff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#b57bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="textGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="50%" stop-color="#ff99c8"/>
+      <stop offset="100%" stop-color="#c792ea"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="50%" stop-color="#b57bff"/>
+      <stop offset="100%" stop-color="#ff7aa2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1280" height="720" fill="url(#skyGrad)"/>
+
+  <!-- Estrellas de fondo -->
+  <g fill="#fff8d6" opacity="0.75">
+    <circle cx="110" cy="90" r="2.2"/><circle cx="240" cy="140" r="1.5"/>
+    <circle cx="380" cy="60" r="2"/><circle cx="520" cy="110" r="1.4"/>
+    <circle cx="690" cy="70" r="2.4"/><circle cx="840" cy="130" r="1.6"/>
+    <circle cx="1020" cy="80" r="2"/><circle cx="1160" cy="160" r="2.2"/>
+    <circle cx="150" cy="340" r="1.6"/><circle cx="1120" cy="380" r="1.8"/>
+    <circle cx="290" cy="520" r="1.5"/><circle cx="980" cy="540" r="1.7"/>
+    <circle cx="180" cy="600" r="2"/><circle cx="1080" cy="610" r="1.4"/>
+  </g>
+
+  <!-- Fuego artificial izquierdo (Dorado) -->
+  <g transform="translate(260, 220)">
+    <circle r="160" fill="url(#fwGold)" opacity="0.55"/>
+    <g stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" opacity="0.9">
+      <line x1="0" y1="-20" x2="0" y2="-135"/><line x1="0" y1="20" x2="0" y2="135"/>
+      <line x1="-20" y1="0" x2="-135" y2="0"/><line x1="20" y1="0" x2="135" y2="0"/>
+      <line x1="-15" y1="-15" x2="-96" y2="-96"/><line x1="15" y1="-15" x2="96" y2="-96"/>
+      <line x1="-15" y1="15" x2="-96" y2="96"/><line x1="15" y1="15" x2="96" y2="96"/>
+      <line x1="-8" y1="-18" x2="-52" y2="-125"/><line x1="8" y1="-18" x2="52" y2="-125"/>
+      <line x1="-18" y1="-8" x2="-125" y2="-52"/><line x1="18" y1="-8" x2="125" y2="-52"/>
+      <line x1="-18" y1="8" x2="-125" y2="52"/><line x1="18" y1="8" x2="125" y2="52"/>
+      <line x1="-8" y1="18" x2="-52" y2="125"/><line x1="8" y1="18" x2="52" y2="125"/>
+    </g>
+    <g fill="#fffdf0">
+      <circle cx="0" cy="-145" r="4"/><circle cx="0" cy="145" r="4"/>
+      <circle cx="-145" cy="0" r="4"/><circle cx="145" cy="0" r="4"/>
+      <circle cx="-104" cy="-104" r="3.5"/><circle cx="104" cy="-104" r="3.5"/>
+      <circle cx="-104" cy="104" r="3.5"/><circle cx="104" cy="104" r="3.5"/>
+    </g>
+  </g>
+
+  <!-- Fuego artificial derecho (Rosa) -->
+  <g transform="translate(1010, 210)">
+    <circle r="150" fill="url(#fwRose)" opacity="0.55"/>
+    <g stroke="#ff7aa2" stroke-width="3.2" stroke-linecap="round" opacity="0.9">
+      <line x1="0" y1="-18" x2="0" y2="-125"/><line x1="0" y1="18" x2="0" y2="125"/>
+      <line x1="-18" y1="0" x2="-125" y2="0"/><line x1="18" y1="0" x2="125" y2="0"/>
+      <line x1="-14" y1="-14" x2="-88" y2="-88"/><line x1="14" y1="-14" x2="88" y2="-88"/>
+      <line x1="-14" y1="14" x2="-88" y2="88"/><line x1="14" y1="14" x2="88" y2="88"/>
+      <line x1="-7" y1="-17" x2="-48" y2="-115"/><line x1="7" y1="-17" x2="48" y2="-115"/>
+      <line x1="-17" y1="-7" x2="-115" y2="-48"/><line x1="17" y1="-7" x2="115" y2="-48"/>
+      <line x1="-17" y1="7" x2="-115" y2="48"/><line x1="17" y1="7" x2="115" y2="48"/>
+      <line x1="-7" y1="17" x2="-48" y2="115"/><line x1="7" y1="17" x2="48" y2="115"/>
+    </g>
+    <g fill="#ffe0ef">
+      <circle cx="0" cy="-134" r="3.5"/><circle cx="0" cy="134" r="3.5"/>
+      <circle cx="-134" cy="0" r="3.5"/><circle cx="134" cy="0" r="3.5"/>
+    </g>
+  </g>
+
+  <!-- Fuego artificial superior central (Violeta) -->
+  <g transform="translate(640, 145)">
+    <circle r="110" fill="url(#fwViolet)" opacity="0.5"/>
+    <g stroke="#c792ea" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+      <line x1="0" y1="-14" x2="0" y2="-95"/><line x1="0" y1="14" x2="0" y2="95"/>
+      <line x1="-14" y1="0" x2="-95" y2="0"/><line x1="14" y1="0" x2="95" y2="0"/>
+      <line x1="-10" y1="-10" x2="-68" y2="-68"/><line x1="10" y1="-10" x2="68" y2="-68"/>
+      <line x1="-10" y1="10" x2="-68" y2="68"/><line x1="10" y1="10" x2="68" y2="68"/>
+    </g>
+  </g>
+
+  <!-- Marco elegante interior -->
+  <rect x="44" y="44" width="1192" height="632" rx="28" fill="none" stroke="url(#borderGrad)" stroke-width="2.5" stroke-opacity="0.55"/>
+
+  <!-- Textos centrales -->
+  <text x="640" y="295" text-anchor="middle" fill="#ffd166" font-family="Georgia, serif" font-size="24" letter-spacing="6" opacity="0.9">✦ EDICIÓN AÑO NUEVO · 2027 ✦</text>
+  <text x="640" y="370" text-anchor="middle" fill="url(#textGrad)" font-family="Georgia, serif" font-size="58" font-weight="bold">Una canción para ti</text>
+  <text x="640" y="430" text-anchor="middle" fill="#f8fafc" font-family="Georgia, serif" font-style="italic" font-size="38" opacity="0.92">mi dulce y amada honeeey &lt;3</text>
+
+  <!-- Botón visual de play en el centro inferior -->
+  <g transform="translate(640, 528)">
+    <circle r="48" fill="rgba(11, 19, 43, 0.72)" stroke="#ffd166" stroke-width="3"/>
+    <path d="M-12 -20 L22 0 L-12 20 Z" fill="#ffd166"/>
+  </g>
+  <text x="640" y="612" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18" letter-spacing="2">PULSA PLAY PARA VER NUESTRO VIDEO</text>
+</svg>

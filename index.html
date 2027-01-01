@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Cielo 2027</title>
+  <style>
+    :root {
+      --bg-deep: #070511;
+      --bg-mid: #120c26;
+      --gold: #f5d38e;
+      --gold-bright: #fff0be;
+      --rose: #ff9ec4;
+      --violet: #b68cff;
+      --ink: #f7f4ff;
+      --muted: #b6adc9;
+      --glass: rgba(14, 10, 28, 0.78);
+      --border-gold: rgba(245, 211, 142, 0.65);
+    }
+
+    [hidden] { display: none !important; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 82% 20%, #1d1438 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      display: block;
+    }
+
+    .cd-wrap {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(4, 46px);
+      gap: 6px;
+    }
+
+    .cd-box {
+      background: rgba(16, 12, 30, 0.85);
+      border: 1px solid rgba(245, 211, 142, 0.42);
+      border-radius: 8px;
+      padding: 6px 2px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .cd-box strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+
+    .cd-box small {
+      font-size: 0.56rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 20px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .shell button, .shell form, .shell .capsule-card {
+      pointer-events: auto;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d8cee8;
+      margin-top: 2px;
+    }
+
+    .top-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(182, 140, 255, 0.45);
+      background: rgba(24, 16, 48, 0.82);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(245, 211, 142, 0.25);
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(220, 210, 238, 0.72);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 8px 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 700;
+      text-align: center;
+      color: var(--gold-bright);
+      letter-spacing: -0.01em;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #ff9ec4, #f5d38e, #b68cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .toast-trigger {
+      margin-top: 10px;
+      border: 1px solid rgba(255, 196, 224, 0.55);
+      background: linear-gradient(90deg, rgba(168, 92, 235, 0.78), rgba(224, 128, 182, 0.78));
+      color: #fff8fc;
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stage-grid {
+      margin-top: 46px;
+      width: min(760px, 95vw);
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .gold-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(35, 25, 42, 0.92) 0%, rgba(12, 10, 22, 0.95) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 20px 20px 18px;
+      box-shadow:
+        0 0 28px rgba(245, 211, 142, 0.16),
+        inset 0 0 0 1px rgba(255, 240, 190, 0.15);
+      backdrop-filter: blur(12px);
+    }
+
+    .gold-card::before,
+    .gold-card::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(255, 228, 156, 0.72), rgba(245, 211, 142, 0) 72%);
+      pointer-events: none;
+    }
+    .gold-card::before { top: -11px; }
+    .gold-card::after { bottom: -11px; }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .tag-pill {
+      font-size: 0.65rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 211, 142, 0.45);
+      color: var(--gold);
+      background: rgba(245, 211, 142, 0.08);
+    }
+
+    label {
+      display: block;
+      font-size: 0.72rem;
+      color: #d8cee8;
+      margin-top: 8px;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 211, 142, 0.25);
+      background: rgba(28, 25, 38, 0.92);
+      color: var(--ink);
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    textarea { resize: none; min-height: 68px; }
+
+    .submit-gold {
+      width: 100%;
+      margin-top: 14px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #211428;
+      background: linear-gradient(90deg, #f3c68f, #d79ce2);
+      cursor: pointer;
+    }
+
+    .capsule-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .floating-chip {
+      align-self: center;
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(26, 18, 46, 0.86);
+      border: 1px solid rgba(245, 211, 142, 0.35);
+      color: #e9dff8;
+    }
+
+    .capsule-card {
+      width: 100%;
+      min-height: 122px;
+    }
+
+    .filter-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 211, 142, 0.28);
+      color: #ece4f8;
+      margin-bottom: 10px;
+    }
+
+    .wish-list {
+      max-height: 160px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .wish-entry {
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: rgba(6, 4, 14, 0.82);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-box {
+      width: min(580px, 92vw);
+      padding: 22px;
+      border-radius: 20px;
+      background: #140e27;
+      border: 1px solid var(--border-gold);
+      position: relative;
+    }
+
+    .modal-x {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: transparent;
+      border: 0;
+      color: var(--gold);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .stage-grid { grid-template-columns: 1fr; margin-top: 26px; }
+      .cd-wrap { position: static; margin-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas"></canvas>
+
+  <aside class="cd-wrap" aria-label="Cuenta regresiva">
+    <div class="cd-box"><strong id="cd-d">00</strong><small>Días</small></div>
+    <div class="cd-box"><strong id="cd-h">00</strong><small>Horas</small></div>
+    <div class="cd-box"><strong id="cd-m">00</strong><small>Min</small></div>
+    <div class="cd-box"><strong id="cd-s">00</strong><small>Seg</small></div>
+  </aside>
+
+  <main class="shell">
+    <div class="kicker">✦ Año Nuevo · 2027</div>
+    <div class="top-pills">
+      <button class="pill-btn" id="btn-fx" type="button">🎆 Fuegos artificiales</button>
+      <button class="pill-btn" id="btn-audio" type="button">🔊 Audio: ON</button>
+      <button class="pill-btn" id="btn-video" type="button">🎬 Video</button>
+    </div>
+    <div class="hint">Toca el cielo o una nota flotante · Mantén pulsado para ráfaga</div>
+    <h1>Feliz 2027, <span>mi bella flor de cerezo</span></h1>
+    <button class="toast-trigger" id="btn-toast" type="button">🥂 Brindis de medianoche</button>
+
+    <section class="stage-grid">
+      <form class="gold-card" id="wish-form">
+        <div class="card-head">
+          <h2>Lanzar linterna</h2>
+          <span class="tag-pill">Libre</span>
+        </div>
+        <label>De parte de <input id="w-from" required placeholder="Escribe tu nombre" /></label>
+        <label>Para <input id="w-to" required placeholder="¿Para quién es?" /></label>
+        <label>Categoría <input id="w-cat" placeholder="Escribe una categoría..." /></label>
+        <label>Tu deseo <span id="w-len">0/280</span>
+          <textarea id="w-msg" maxlength="280" required placeholder="Escribe tu deseo para 2027..."></textarea>
+        </label>
+        <button class="submit-gold" type="submit">🏮 Soltar linterna</button>
+      </form>
+
+      <div class="capsule-col">
+        <div class="floating-chip">✦ Nuevas mañanas</div>
+        <div class="gold-card capsule-card">
+          <div class="card-head">
+            <h2>Cápsula del cielo</h2>
+            <span class="tag-pill" id="w-count">0 deseos</span>
+          </div>
+          <span class="filter-pill">Todas</span>
+          <div class="wish-list" id="w-list">Aún no hay deseos aquí.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="toast-modal" hidden>
+    <div class="modal-box">
+      <button class="modal-x" id="close-toast" type="button">×</button>
+      <h2 style="margin-top:0;color:var(--gold-bright)">Brindis de medianoche</h2>
+      <p>Por un 2027 lleno de calma, música, salud y deseos cumplidos.</p>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="video-modal" hidden>
+    <div class="modal-box">
+      <button class="modal-x" id="close-video" type="button">×</button>
+      <h2 style="margin-top:0;color:var(--gold-bright)">ILYseason</h2>
+      <video id="vid" controls style="width:100%;border-radius:12px;background:#000" src="./static/video/ILYseason.mp4"></video>
+    </div>
+  </div>
+
+  <audio id="bgm" src="./static/audio/instrumental.mp3" loop preload="auto"></audio>
+
+  <script>
+    const canvas = document.getElementById("sky-canvas");
+    const ctx = canvas.getContext("2d");
+    let w, h, stars = [], sparks = [], city = [], holdTimer = null, lastNow = performance.now();
+    const KEY = "nuestro_cielo_2027_wishes";
+
+    function buildCity() {
+      city = [];
+      let x = 0, seed = 2027;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      while (x < w + 40) {
+        const bw = 10 + Math.floor(rnd() * 18);
+        const bh = 16 + Math.floor(rnd() * 54);
+        const wins = [];
+        for (let wy = 6; wy < bh - 6; wy += 7) {
+          for (let wx = 3; wx < bw - 4; wx += 6) {
+            if (rnd() < 0.35) wins.push([wx, wy]);
+          }
+        }
+        city.push({ x, bw, bh, wins });
+        x += bw + 1;
+      }
+    }
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: 240 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h * 0.84,
+        r: Math.random() * 1.4 + 0.35,
+        p: Math.random() * 6.28
+      }));
+      buildCity();
+    }
+    addEventListener("resize", resize); resize();
+
+    function burst(x, y, n = 58) {
+      const pal = ["#fff0be", "#ff9ec4", "#b68cff", "#ffe09e"];
+      for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 * i) / n, sp = 1.2 + (i % 4) * 0.95;
+        sparks.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1, col: pal[i % pal.length] });
+      }
+    }
+
+    function salvo() {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => burst(w*(0.18+Math.random()*0.64), h*(0.16+Math.random()*0.32), 62), i*240);
+      }
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      burst(e.clientX, e.clientY, 72);
+      holdTimer = setInterval(() => burst(e.clientX + (Math.random()-0.5)*70, e.clientY + (Math.random()-0.5)*70, 34), 190);
+    });
+    addEventListener("pointerup", () => { clearInterval(holdTimer); holdTimer = null; });
+
+    function loop(now = performance.now()) {
+      const dt = Math.min(36, Math.max(8, now - lastNow)); lastNow = now; const s = dt / 16.67;
+      ctx.clearRect(0, 0, w, h);
+
+      // Vía láctea suave
+      const mw = ctx.createLinearGradient(w*0.2, h*0.65, w*0.8, h*0.2);
+      mw.addColorStop(0, "rgba(120,90,190,0)");
+      mw.addColorStop(0.5, "rgba(146,112,215,0.09)");
+      mw.addColorStop(1, "rgba(120,90,190,0)");
+      ctx.fillStyle = mw; ctx.fillRect(0, 0, w, h);
+
+      // Luna
+      const mx = w * 0.88, my = h * 0.22;
+      const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 54);
+      mg.addColorStop(0, "rgba(255,244,205,0.95)");
+      mg.addColorStop(0.35, "rgba(255,224,164,0.22)");
+      mg.addColorStop(1, "rgba(255,224,164,0)");
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 54, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#fff5d2"; ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI*2); ctx.fill();
+
+      // Estrellas
+      for (const st of stars) {
+        const a = 0.25 + 0.75 * Math.abs(Math.sin(now*0.0018 + st.p));
+        ctx.fillStyle = `rgba(255,248,230,${a})`;
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI*2); ctx.fill();
+      }
+
+      // Fuegos
+      sparks = sparks.filter(p => {
+        p.x += p.vx*s; p.y += p.vy*s; p.vy += 0.032*s; p.life -= 0.013*s;
+        ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.1, 0, Math.PI*2); ctx.fill();
+        return p.life > 0.02;
+      });
+      ctx.globalAlpha = 1;
+
+      // Skyline nocturno
+      const baseY = h * 0.88;
+      ctx.fillStyle = "#080614"; ctx.fillRect(0, baseY, w, h - baseY);
+      for (const b of city) {
+        ctx.fillStyle = "#0d0a1c";
+        ctx.fillRect(b.x, baseY - b.bh, b.bw, b.bh);
+        ctx.fillStyle = "rgba(255,216,120,0.72)";
+        for (const [wx, wy] of b.wins) ctx.fillRect(b.x + wx, baseY - b.bh + wy, 2.2, 2.4);
+      }
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    function tickCD() {
+      const n = new Date(), t = new Date(n.getFullYear()+1, 0, 1, 0, 0, 0), d = Math.max(0, t - n);
+      const put = (id, v) => document.getElementById(id).textContent = String(v).padStart(2, "0");
+      put("cd-d", Math.floor(d/86400000));
+      put("cd-h", Math.floor((d%86400000)/3600000));
+      put("cd-m", Math.floor((d%3600000)/60000));
+      put("cd-s", Math.floor((d%60000)/1000));
+    }
+    setInterval(tickCD, 1000); tickCD();
+
+    const msgEl = document.getElementById("w-msg"), lenEl = document.getElementById("w-len");
+    msgEl.addEventListener("input", () => lenEl.textContent = `${msgEl.value.length}/280`);
+
+    const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+    function readW() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
+    function drawW() {
+      const items = readW();
+      document.getElementById("w-count").textContent = `${items.length} deseos`;
+      document.getElementById("w-list").innerHTML = items.length
+        ? items.map(x => `<div class="wish-entry"><strong>${esc(x.from)} → ${esc(x.to)}:</strong> ${esc(x.msg)}</div>`).join("")
+        : "Aún no hay deseos aquí.";
+    }
+    document.getElementById("wish-form").onsubmit = e => {
+      e.preventDefault();
+      const items = readW();
+      items.unshift({
+        from: document.getElementById("w-from").value.trim(),
+        to: document.getElementById("w-to").value.trim(),
+        cat: document.getElementById("w-cat").value.trim() || "Libre",
+        msg: msgEl.value.trim()
+      });
+      localStorage.setItem(KEY, JSON.stringify(items.slice(0, 50)));
+      e.target.reset(); lenEl.textContent = "0/280";
+      salvo(); drawW();
+    };
+    drawW();
+
+    document.getElementById("btn-fx").onclick = salvo;
+    const bgm = document.getElementById("bgm"), btnAudio = document.getElementById("btn-audio");
+    btnAudio.onclick = async () => {
+      if (bgm.paused) { await bgm.play().catch(()=>{}); btnAudio.textContent = "🔊 Audio: ON"; }
+      else { bgm.pause(); btnAudio.textContent = "🔇 Audio: OFF"; }
+    };
+    const toastM = document.getElementById("toast-modal");
+    document.getElementById("btn-toast").onclick = () => toastM.hidden = false;
+    document.getElementById("close-toast").onclick = () => toastM.hidden = true;
+    const vidM = document.getElementById("video-modal"), vid = document.getElementById("vid");
+    document.getElementById("btn-video").onclick = () => { bgm.pause(); vidM.hidden = false; vid.play().catch(()=>{}); };
+    document.getElementById("close-video").onclick = () => { vid.pause(); vidM.hidden = true; };
+  </script>
+</body>
+</html>
