@@ -623,135 +623,6 @@
     }
 
   </style>
-<!-- LETTER_AND_SPACING_2027 -->
-<style id="letter-and-spacing-2027">
-  /* Carta ILYseason: alto contraste real en todos los párrafos */
-  [role="dialog"],
-  [role="dialog"] *,
-  .modal, .modal *,
-  .modal-content, .modal-content *,
-  .modal-body, .modal-body *,
-  [class*="carta"], [class*="carta"] *,
-  [class*="letter"], [class*="letter"] *,
-  [id*="carta"], [id*="carta"] *,
-  [id*="letter"], [id*="letter"] * {
-    color: #f8f4ff !important;
-    opacity: 1 !important;
-    -webkit-text-fill-color: #f8f4ff !important;
-  }
-
-  [role="dialog"] p,
-  .modal p,
-  .modal-body p,
-  [class*="carta"] p,
-  [class*="letter"] p {
-    font-size: 1.02rem !important;
-    line-height: 1.65 !important;
-    letter-spacing: 0.01em !important;
-  }
-
-  [role="dialog"],
-  .modal-content,
-  [class*="carta-box"],
-  [class*="letter-box"] {
-    background: rgba(14, 9, 28, 0.96) !important;
-    border: 1px solid rgba(245, 208, 122, 0.45) !important;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72) !important;
-  }
-
-  @media (max-width: 768px) {
-    body, main, .app, .scene, .container {
-      overflow-x: hidden !important;
-    }
-
-    /* Bajar un poco Lanzar linterna para mostrar más galaxia */
-    form,
-    [class*="lantern"],
-    [class*="linterna"],
-    [class*="panel-linterna"] {
-      margin-top: 84px !important;
-      margin-bottom: 34px !important;
-      background: rgba(15, 10, 32, 0.88) !important;
-      background-image: none !important;
-      border: 1px solid rgba(216, 180, 254, 0.35) !important;
-      border-radius: 22px !important;
-    }
-
-    form::before, form::after,
-    [class*="lantern"]::before, [class*="lantern"]::after,
-    [class*="linterna"]::before, [class*="linterna"]::after {
-      display: none !important;
-      content: none !important;
-    }
-
-    /* Bajar aún más Cápsula del cielo */
-    [class*="capsula"],
-    [class*="capsule"] {
-      margin-top: 56px !important;
-      margin-bottom: 48px !important;
-      background: rgba(15, 10, 32, 0.88) !important;
-      background-image: none !important;
-      border: 1px solid rgba(216, 180, 254, 0.32) !important;
-      border-radius: 20px !important;
-    }
-
-    input, textarea, select {
-      font-size: 16px !important;
-      color: #f8f4ff !important;
-      -webkit-text-fill-color: #f8f4ff !important;
-      background: rgba(9, 6, 20, 0.88) !important;
-      border-color: rgba(233, 213, 255, 0.35) !important;
-    }
-  }
-</style>
-<!-- /LETTER_AND_SPACING_2027 -->
-<!-- LETTER_FULL_FIX_2027 -->
-<style id="letter-full-fix-2027">
-  /* Carta completa legible sin cortes ni recortes en móvil */
-  [role="dialog"], .modal, .modal-content, .modal-dialog,
-  [class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"] {
-    max-height: 90dvh !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-
-  [role="dialog"] .modal-body,
-  .modal-body,
-  [class*="carta"] [class*="body"],
-  [class*="letter"] [class*="body"],
-  [class*="carta-texto"],
-  [class*="letter-text"] {
-    max-height: none !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-
-  [role="dialog"] p, [role="dialog"] span, [role="dialog"] div,
-  .modal p, .modal span, .modal div,
-  [class*="carta"] p, [class*="carta"] span,
-  [class*="letter"] p, [class*="letter"] span {
-    color: #f8f4ff !important;
-    -webkit-text-fill-color: #f8f4ff !important;
-    opacity: 1 !important;
-  }
-
-  @media (max-width: 768px) {
-    [role="dialog"], .modal-content {
-      width: calc(100% - 16px) !important;
-      margin: 12px auto !important;
-      padding: 14px !important;
-      border-radius: 20px !important;
-    }
-
-    [role="dialog"] video, .modal video {
-      max-height: 30dvh !important;
-      width: 100% !important;
-      object-fit: cover !important;
-      border-radius: 14px !important;
-    }
-  }
-</style>
-<!-- /LETTER_FULL_FIX_2027 -->
 </head>
 <body>
   <div id="galaxy-intro" aria-hidden="true">
@@ -1435,402 +1306,107 @@
     document.getElementById("close-video").onclick = () => { vid.pause(); vidM.hidden = true; };
   </script>
   </div>
-<!-- FINAL_MODAL_AND_DRAWER_2027 -->
-<style id="final-modal-drawer-2027">
-  /* 1. Carta ILYseason: scroll fluido hasta la última línea */
-  [role="dialog"], .modal, .modal-content, .modal-dialog {
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    max-height: 92dvh !important;
-    padding-bottom: 24px !important;
-  }
-
-  [class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"],
-  .modal-body {
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding-bottom: 110px !important;
-  }
-
-  /* 2. Ocultar Lanzar linterna y Cápsula por defecto para despejar la galaxia */
-  body:not(.deseos-abiertos) form,
-  body:not(.deseos-abiertos) [class*="lantern"],
-  body:not(.deseos-abiertos) [class*="linterna"],
-  body:not(.deseos-abiertos) [class*="capsula"],
-  body:not(.deseos-abiertos) [class*="capsule"] {
+<!-- CLEAN_2027_FINAL -->
+<style id="clean-2027-style">
+  #brindis-carta-2027,
+  #btn-deseos-2027 {
     display: none !important;
   }
 
-  /* Botón flotante para abrir Linterna + Cápsula */
-  #btn-deseos-2027 {
-    position: fixed;
-    left: 50%;
-    bottom: max(18px, env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    z-index: 9000;
-    border: 1px solid rgba(245, 208, 122, 0.55);
-    background: linear-gradient(135deg, rgba(88, 28, 135, 0.92), rgba(15, 10, 32, 0.95));
-    color: #fff7ed;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 12px 22px;
-    border-radius: 999px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    white-space: nowrap;
-  }
-
-  body.deseos-abiertos #btn-deseos-2027 {
-    background: linear-gradient(135deg, rgba(30, 20, 52, 0.96), rgba(12, 8, 24, 0.98));
-  }
-
-  /* Contenedor overlay cuando están abiertos */
-  body.deseos-abiertos form,
-  body.deseos-abiertos [class*="lantern"],
-  body.deseos-abiertos [class*="linterna"],
-  body.deseos-abiertos [class*="capsula"],
-  body.deseos-abiertos [class*="capsule"] {
-    position: relative;
-    z-index: 8500;
+  .brindis-open-2027 #brindis-carta-2027 {
     display: block !important;
-    width: calc(100% - 24px) !important;
-    max-width: 460px !important;
-    margin: 16px auto !important;
-    background: rgba(15, 10, 32, 0.94) !important;
-    border: 1px solid rgba(216, 180, 254, 0.4) !important;
-    border-radius: 20px !important;
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(18, 12, 36, 0.96);
+    border: 1px solid rgba(245, 208, 122, 0.55);
+    color: #faf5ff;
+    max-height: 44dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
-  body.deseos-abiertos [class*="capsula"],
-  body.deseos-abiertos [class*="capsule"] {
-    margin-bottom: 92px !important;
+  @media (max-width: 768px) {
+    body.deseos-open-2027 form,
+    body.deseos-open-2027 [class*="linterna"],
+    body.deseos-open-2027 [class*="lantern"],
+    body.deseos-open-2027 [class*="capsula"],
+    body.deseos-open-2027 [class*="capsule"] {
+      display: block !important;
+      position: static !important;
+      width: calc(100% - 24px) !important;
+      margin: 14px auto !important;
+    }
+    body:not(.deseos-open-2027) [class*="capsula"],
+    body:not(.deseos-open-2027) [class*="capsule"] {
+      display: none !important;
+    }
+    #btn-deseos-2027 {
+      display: inline-flex !important;
+      position: fixed;
+      right: 12px;
+      bottom: 14px;
+      z-index: 9000;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 208, 122, 0.6);
+      background: #241342;
+      color: #fff7ed;
+      font-size: 13px;
+    }
   }
 </style>
 
-<script id="final-modal-drawer-js-2027">
+<script id="clean-2027-script">
 (function() {
-  function initDeseosToggle() {
+  const LINES = ["Mi bella flor de cerezo, entrar a este 2027 sabiendo que existes ya es mi mejor regalo.", "Me encanta la paz que me deja tu voz y cómo cada detalle contigo se vuelve un lugar seguro.", "Ojalá este año te regale mañanas tranquilas, música que te haga sonreír y cero pesos que cargues sola.", "Brindemos por lo que ya vivimos, por lo que estamos construyendo y por todas las noches que nos faltan."];
+
+  function ensureCard() {
+    let card = document.getElementById("brindis-carta-2027");
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "brindis-carta-2027";
+      card.innerHTML = LINES.map(t => `<p style="margin:0 0 10px;color:#faf5ff;-webkit-text-fill-color:#faf5ff;">${t}</p>`).join("")
+        + `<div style="text-align:right;color:#fde68a;font-weight:600;">Con todo mi cariño, Walther &lt;3</div>`;
+      document.body.appendChild(card);
+    }
+    return card;
+  }
+
+  function placeCardInBrindis() {
+    const card = ensureCard();
+    const hosts = Array.from(document.querySelectorAll('[role="dialog"], .modal, [class*="brindis"], [id*="brindis"]'))
+      .filter(el => !el.querySelector("video") && el.offsetParent !== null && /brindis|salud|medianoche/i.test(el.innerText || el.id || el.className || ""));
+    const host = hosts[0];
+    document.querySelectorAll(".brindis-open-2027").forEach(h => h.classList.remove("brindis-open-2027"));
+    if (host) {
+      host.classList.add("brindis-open-2027");
+      if (card.parentElement !== host) host.appendChild(card);
+    } else if (card.parentElement !== document.body) {
+      document.body.appendChild(card);
+    }
+  }
+
+  function ensureToggleButton() {
     if (document.getElementById("btn-deseos-2027")) return;
     const btn = document.createElement("button");
     btn.id = "btn-deseos-2027";
     btn.type = "button";
-    btn.textContent = "🏮 Linterna y cápsula";
-    btn.addEventListener("click", function() {
-      const open = document.body.classList.toggle("deseos-abiertos");
-      btn.textContent = open ? "✕ Cerrar linterna y cápsula" : "🏮 Linterna y cápsula";
-      if (open) {
-        const target = document.querySelector('form, [class*="linterna"], [class*="lantern"]');
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+    btn.textContent = "Cápsula";
+    btn.addEventListener("click", () => {
+      const open = document.body.classList.toggle("deseos-open-2027");
+      btn.textContent = open ? "Ocultar cápsula" : "Cápsula";
     });
     document.body.appendChild(btn);
   }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initDeseosToggle);
-  } else {
-    initDeseosToggle();
-  }
-})();
-</script>
-<!-- /FINAL_MODAL_AND_DRAWER_2027 -->
-<!-- AUTOPLAY_UNLOCK_2027 -->
-<script id="autoplay-unlock-2027">
-(function() {
-  const AUDIO_SRC = "static/audio/Instrumental.mp3";
-  let audio = document.querySelector("audio");
 
-  if (!audio) {
-    audio = document.createElement("audio");
-    audio.id = "bg-music-2027";
-    audio.src = AUDIO_SRC;
-    audio.loop = true;
-    audio.preload = "auto";
-    document.body.appendChild(audio);
-  } else {
-    audio.loop = true;
-    audio.preload = "auto";
-    const srcAttr = audio.getAttribute("src") || "";
-    if (!srcAttr || srcAttr.startsWith("/static/")) {
-      audio.setAttribute("src", AUDIO_SRC);
-    }
-  }
-
-  function syncAudioButtons() {
-    const playing = !audio.paused && !audio.muted;
-    document.querySelectorAll("button").forEach((btn) => {
-      const txt = (btn.textContent || "").trim();
-      if (/audio\s*:/i.test(txt)) {
-        btn.textContent = txt.replace(/audio\s*:\s*(on|off)/i, playing ? "Audio: ON" : "Audio: OFF");
-      }
-    });
-  }
-
-  async function tryStartAudio() {
-    try {
-      audio.muted = false;
-      audio.volume = 0.85;
-      await audio.play();
-      syncAudioButtons();
-      return true;
-    } catch (_) {
-      try {
-        audio.muted = true;
-        await audio.play();
-      } catch (_) {}
-      syncAudioButtons();
-      return false;
-    }
-  }
-
-  function unlockOnFirstGesture() {
-    audio.muted = false;
-    audio.volume = 0.85;
-    audio.play().then(syncAudioButtons).catch(syncAudioButtons);
-    ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
-      window.removeEventListener(ev, unlockOnFirstGesture, true);
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", tryStartAudio, { once: true });
-  } else {
-    tryStartAudio();
-  }
-
-  ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
-    window.addEventListener(ev, unlockOnFirstGesture, { capture: true, passive: true });
+  document.addEventListener("click", () => setTimeout(placeCardInBrindis, 120), true);
+  window.addEventListener("DOMContentLoaded", () => {
+    ensureToggleButton();
+    ensureCard();
   });
-
-  audio.addEventListener("play", syncAudioButtons);
-  audio.addEventListener("pause", syncAudioButtons);
 })();
 </script>
-<!-- /AUTOPLAY_UNLOCK_2027 -->
-<!-- TOAST_LETTER_VIDEO_V2_2027 -->
-<style id="toast-letter-video-v2-2027">
-  #brindis-carta-2027 {
-    margin-top: 16px;
-    padding: 18px 20px;
-    border-radius: 18px;
-    background: linear-gradient(160deg, rgba(59, 7, 100, 0.82), rgba(15, 10, 32, 0.97));
-    border: 1px solid rgba(245, 208, 122, 0.65);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-    color: #faf5ff;
-    max-height: 50dvh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    text-align: left;
-    line-height: 1.72;
-    font-size: 1rem;
-  }
-  #brindis-carta-2027 .brindis-carta-firma {
-    margin-top: 14px;
-    color: #fde68a;
-    font-weight: 600;
-    text-align: right;
-  }
-</style>
-
-<script id="toast-letter-video-v2-js-2027">
-(function() {
-  const TARGET_TITLE = "Te dedico esta canción <3";
-
-  function getLetterParagraphs() {
-    const nodes = Array.from(document.querySelectorAll("p, blockquote, .carta, .letter, [class*='carta'], [class*='letter']"));
-    const lines = [];
-    for (const el of nodes) {
-      if (el.closest("#brindis-carta-2027")) continue;
-      const t = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (t.length >= 45 && !/ILY\s*season/i.test(t) && !/Te dedico esta canci/i.test(t)) {
-        lines.push(t);
-      }
-    }
-    const unique = Array.from(new Set(lines)).slice(0, 5);
-    if (unique.length) return unique;
-    return [
-      "Mi bella flor de cerezo, quise abrir este 2027 dejándote estas líneas junto a este video, imaginando que tengo tu mano entre las mías mientras el cielo se llena de luces.",
-      "Desde que llegaste, todo tiene un brillo distinto: tu risa me calma, tu voz me hace sentir en casa y cada momento contigo se me queda guardado como mi recuerdo favorito."
-    ];
-  }
-
-  function updateTitles() {
-    const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
-    let n;
-    while ((n = walker.nextNode())) {
-      if (/^\s*ILY\s*season\s*$/i.test(n.nodeValue || "")) {
-        n.nodeValue = TARGET_TITLE;
-      }
-    }
-  }
-
-  function findBrindisHost() {
-    const all = Array.from(document.querySelectorAll("div, section, aside, dialog, [role='dialog']"));
-    const matches = all.filter((el) => {
-      if (el.id === "brindis-carta-2027") return false;
-      const r = el.getBoundingClientRect();
-      if (r.width < 180 || r.height < 120) return false;
-      const txt = (el.innerText || "").toLowerCase();
-      return txt.includes("brindis") || txt.includes("medianoche") || txt.includes("salud");
-    });
-    matches.sort((a, b) => (a.clientWidth * a.clientHeight) - (b.clientWidth * b.clientHeight));
-    return matches[0] || null;
-  }
-
-  function ensureLetterInBrindis() {
-    const host = findBrindisHost();
-    if (!host || host.querySelector("#brindis-carta-2027")) return;
-
-    const box = document.createElement("div");
-    box.id = "brindis-carta-2027";
-    const paras = getLetterParagraphs();
-    box.innerHTML =
-      paras.map((line) => `<p style="margin:0 0 12px;color:#faf5ff;-webkit-text-fill-color:#faf5ff;">${line.replace(/</g, "&lt;")}</p>`).join("") +
-      `<div class="brindis-carta-firma">Con todo mi cariño, Walther &lt;3</div>`;
-    host.appendChild(box);
-  }
-
-  function run() {
-    updateTitles();
-    ensureLetterInBrindis();
-  }
-
-  document.addEventListener("click", () => setTimeout(run, 60), true);
-  document.addEventListener("click", () => setTimeout(run, 300), true);
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", run, { once: true });
-  } else {
-    run();
-  }
-  const obs = new MutationObserver(() => run());
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-})();
-</script>
-<!-- /TOAST_LETTER_VIDEO_V2_2027 -->
-<!-- VIDEO_CLEAN_SAFE_2027 -->
-<style id="video-clean-safe-2027">
-  [role="dialog"]:has(video) [class*="carta"],
-  [role="dialog"]:has(video) [class*="letter"],
-  [role="dialog"]:has(video) [id*="carta"],
-  [role="dialog"]:has(video) [id*="letter"],
-  .modal:has(video) [class*="carta"],
-  .modal:has(video) [class*="letter"],
-  .hide-letter-in-video-2027 {
-    display: none !important;
-  }
-
-  #brindis-carta-2027 {
-    display: none !important;
-  }
-
-  .brindis-host-2027 #brindis-carta-2027 {
-    display: block !important;
-    margin-top: 16px;
-    padding: 18px 20px;
-    border-radius: 18px;
-    background: linear-gradient(160deg, rgba(59, 7, 100, 0.85), rgba(15, 10, 32, 0.98));
-    border: 1px solid rgba(245, 208, 122, 0.65);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-    color: #faf5ff;
-    max-height: 46dvh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    text-align: left;
-    line-height: 1.72;
-    font-size: 0.98rem;
-  }
-
-  #brindis-carta-2027 .brindis-carta-firma {
-    margin-top: 12px;
-    color: #fde68a;
-    font-weight: 600;
-    text-align: right;
-  }
-</style>
-
-<script id="video-clean-safe-js-2027">
-(function() {
-  const TARGET_TITLE = "Te dedico esta canción <3";
-  const LETTER_LINES = ["Mi bella flor de cerezo, entrar a este 2027 sabiendo que existes ya es mi mejor regalo. No hace falta que todo sea perfecto mientras tengamos ganas de cuidarnos y de volver a buscarnos.", "Me encanta la paz que me deja tu voz, la forma en que iluminas hasta los días más cansados y cómo cada detalle contigo se vuelve un lugar seguro al que siempre quiero regresar.", "Ojalá este año te regale mañanas tranquilas, música que te haga sonreír sin avisar, metas cumplidas y cero pesos que cargues sola; aquí voy a estar, cerquita, acompañándote.", "Brindemos por lo que ya vivimos, por lo que estamos construyendo y por todas las noches que aún nos faltan por mirar al cielo."];
-
-  function cleanVideoModal() {
-    document.querySelectorAll('[role="dialog"] h1, [role="dialog"] h2, [role="dialog"] h3, .modal h1, .modal h2, .modal h3, .modal-title').forEach((el) => {
-      if (/^\s*ILY\s*season\s*$/i.test(el.textContent || "")) {
-        el.textContent = TARGET_TITLE;
-      }
-    });
-
-    document.querySelectorAll('[role="dialog"], .modal, .modal-content').forEach((dlg) => {
-      if (!dlg.querySelector("video")) return;
-      dlg.querySelectorAll('[class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"]').forEach((el) => {
-        if (el.id !== "brindis-carta-2027") el.classList.add("hide-letter-in-video-2027");
-      });
-      dlg.querySelectorAll("p").forEach((p) => {
-        if ((p.textContent || "").trim().length > 90 && !p.closest("#brindis-carta-2027")) {
-          p.classList.add("hide-letter-in-video-2027");
-        }
-      });
-    });
-  }
-
-  function findOpenBrindisModal() {
-    const candidates = Array.from(document.querySelectorAll('[role="dialog"], dialog[open], .modal.show, .modal.open, .modal.active, [class*="brindis"], [id*="brindis"]'));
-    for (const el of candidates) {
-      if (el.id === "brindis-carta-2027" || el.querySelector("video")) continue;
-      if (el.contains(document.getElementById("btn-deseos-2027"))) continue;
-      const r = el.getBoundingClientRect();
-      const cs = getComputedStyle(el);
-      if (r.width < 200 || r.height < 140 || cs.display === "none" || cs.visibility === "hidden") continue;
-      const meta = ((el.id || "") + " " + (el.className || "")).toLowerCase();
-      const txt = (el.innerText || "").toLowerCase();
-      if (meta.includes("brindis") || meta.includes("toast") || txt.includes("brindis") || txt.includes("salud")) {
-        if (r.height > window.innerHeight * 0.96 && !meta.includes("modal")) continue;
-        return el;
-      }
-    }
-    return null;
-  }
-
-  function syncBrindisLetter() {
-    let box = document.getElementById("brindis-carta-2027");
-    if (!box) {
-      box = document.createElement("div");
-      box.id = "brindis-carta-2027";
-      box.innerHTML =
-        LETTER_LINES.map((line) => `<p style="margin:0 0 12px;color:#faf5ff;-webkit-text-fill-color:#faf5ff;">${line.replace(/</g, "&lt;")}</p>`).join("") +
-        `<div class="brindis-carta-firma">Con todo mi cariño, Walther &lt;3</div>`;
-    }
-
-    const host = findOpenBrindisModal();
-    document.querySelectorAll(".brindis-host-2027").forEach((h) => {
-      if (h !== host) h.classList.remove("brindis-host-2027");
-    });
-    if (host) {
-      host.classList.add("brindis-host-2027");
-      if (box.parentElement !== host) host.appendChild(box);
-    } else if (box.parentElement !== document.body) {
-      document.body.appendChild(box);
-    }
-  }
-
-  function run() {
-    cleanVideoModal();
-    syncBrindisLetter();
-  }
-
-  document.addEventListener("click", () => {
-    setTimeout(run, 80);
-    setTimeout(run, 300);
-  }, true);
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", run, { once: true });
-  } else {
-    run();
-  }
-})();
-</script>
-<!-- /VIDEO_CLEAN_SAFE_2027 -->
+<!-- /CLEAN_2027_FINAL -->
 </body>
 </html>
