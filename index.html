@@ -1328,34 +1328,40 @@
 <!-- /AUDIO_BG_2027 -->
 <!-- LINTERNA_CAPSULA_2027 -->
 <style id="linterna-capsula-2027-css">
-  .lc-hidden-2027 {
-    display: none !important;
-  }
-  .lc-drawer-2027 {
+  .lc-modal-backdrop {
     position: fixed;
-    inset: 72px 18px 76px;
-    z-index: 910;
+    inset: 0;
+    z-index: 940;
+    background: rgba(5, 3, 14, 0.78);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lc-modal-backdrop[hidden] { display: none !important; }
+  .lc-modal-card {
+    width: min(920px, 100%);
+    max-height: 84dvh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 20px;
     border-radius: 22px;
-    background: rgba(16, 10, 34, 0.97);
-    border: 1px solid rgba(245, 211, 142, 0.72);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(12px);
+    background: rgba(18, 11, 38, 0.98);
+    border: 1px solid rgba(245, 211, 142, 0.75);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 18px;
-    align-items: start;
   }
-  .lc-drawer-2027 .lc-hidden-2027,
-  .lc-drawer-2027 > * {
+  .lc-modal-card .lc-force-show,
+  .lc-modal-card .lc-force-show * {
     display: block !important;
-    position: static !important;
-    margin: 0 auto !important;
-    max-width: 100% !important;
     visibility: visible !important;
     opacity: 1 !important;
+    position: static !important;
+    transform: none !important;
+    max-width: 100% !important;
   }
   #btn-linterna-capsula {
     display: inline-flex !important;
@@ -1365,7 +1371,7 @@
     left: 50%;
     bottom: max(14px, env(safe-area-inset-bottom));
     transform: translateX(-50%);
-    z-index: 930;
+    z-index: 960;
     padding: 11px 22px;
     border-radius: 999px;
     border: 1px solid rgba(245, 211, 142, 0.85);
@@ -1377,110 +1383,89 @@
     cursor: pointer;
   }
 </style>
+<div id="lc-modal-2027" class="lc-modal-backdrop" hidden>
+  <div id="lc-modal-card-2027" class="lc-modal-card"></div>
+</div>
 <button id="btn-linterna-capsula" type="button" aria-expanded="false">🏮 Linterna y cápsula</button>
 <script id="linterna-capsula-2027-js">
 (function () {
   const btn = document.getElementById("btn-linterna-capsula");
-  if (!btn) return;
+  const backdrop = document.getElementById("lc-modal-2027");
+  const card = document.getElementById("lc-modal-card-2027");
+  if (!btn || !backdrop || !card) return;
 
-  let drawer = null;
-  let isOpen = false;
-  const slots = [];
+  const moved = [];
 
-  function findPanelRoots() {
-    const roots = [];
-    const byId = ["wish-panel", "capsule-panel", "lantern-panel", "panel-linterna", "panel-capsula"];
-    for (const id of byId) {
-      const el = document.getElementById(id);
-      if (el && !el.closest(".modal-bg") && !el.closest(".lc-drawer-2027") && !roots.includes(el)) {
-        roots.push(el);
+  function collectTargets() {
+    const targets = [];
+    const keywords = ["Lanzar linterna", "Soltar linterna", "Cápsula del cielo"];
+    const nodes = Array.from(document.querySelectorAll("section, article, aside, form, div"));
+    for (const el of nodes) {
+      if (el === backdrop || el === card || el === document.body || el === document.documentElement) continue;
+      if (el.closest(".modal-bg") || el.closest("#lc-modal-2027")) continue;
+      const t = el.textContent || "";
+      const match = keywords.some((k) => t.includes(k));
+      if (!match) continue;
+      if (t.includes("Feliz 2027") && t.includes("Brindis de medianoche")) continue;
+      if (!targets.some((x) => x.contains(el) || el.contains(x))) {
+        targets.push(el);
       }
     }
-
-    const candidates = Array.from(document.querySelectorAll("section, article, aside, form, div"));
-    for (const el of candidates) {
-      if (el === drawer || el === document.body || el === document.documentElement) continue;
-      if (el.closest(".modal-bg") || el.closest(".lc-drawer-2027")) continue;
-      const txt = el.textContent || "";
-      const hasLantern = txt.includes("Lanzar linterna") || txt.includes("Soltar linterna");
-      const hasCapsule = txt.includes("Cápsula del cielo");
-      if (!hasLantern && !hasCapsule) continue;
-      if (txt.includes("Feliz 2027") && txt.includes("Brindis de medianoche")) continue;
-
-      const alreadyInside = roots.some((r) => r.contains(el));
-      const containsExisting = roots.filter((r) => el.contains(r));
-      if (!alreadyInside) {
-        for (const child of containsExisting) {
-          const idx = roots.indexOf(child);
-          if (idx !== -1) roots.splice(idx, 1);
-        }
-        roots.push(el);
-      }
-    }
-    return roots;
+    return targets;
   }
 
-  function ensureDrawer() {
-    if (drawer) return drawer;
-    drawer = document.createElement("div");
-    drawer.className = "lc-drawer-2027";
-    drawer.hidden = true;
-    document.body.appendChild(drawer);
-    return drawer;
-  }
-
-  function collapsePanels() {
-    if (isOpen) return;
-    findPanelRoots().forEach((el) => el.classList.add("lc-hidden-2027"));
-  }
-
-  function openDrawer() {
-    const box = ensureDrawer();
-    const roots = findPanelRoots();
-    slots.length = 0;
-
-    if (!roots.length) {
-      box.innerHTML = '<p style="color:#f7f4ff;text-align:center;margin:24px 0;">No se encontraron los paneles de linterna o cápsula en esta vista.</p>';
-      box.hidden = false;
-      isOpen = true;
-      btn.setAttribute("aria-expanded", "true");
-      btn.textContent = "✕ Cerrar linterna y cápsula";
-      return;
-    }
-
-    roots.forEach((el) => {
-      slots.push({ el, parent: el.parentNode, next: el.nextSibling });
-      el.classList.remove("lc-hidden-2027");
-      box.appendChild(el);
+  function hideOnPage() {
+    collectTargets().forEach((el) => {
+      el.dataset.lcPrevDisplay = el.style.display || "";
+      el.style.setProperty("display", "none", "important");
     });
-    box.hidden = false;
-    isOpen = true;
+  }
+
+  function openModal() {
+    const targets = collectTargets();
+    card.innerHTML = "";
+    moved.length = 0;
+
+    if (!targets.length) {
+      card.innerHTML = '<div style="color:#f7f4ff;padding:12px;">No se encontraron los paneles de linterna o cápsula en el DOM.</div>';
+    } else {
+      targets.forEach((el) => {
+        moved.push({ el, parent: el.parentNode, next: el.nextSibling });
+        el.style.removeProperty("display");
+        el.classList.add("lc-force-show");
+        card.appendChild(el);
+      });
+    }
+    backdrop.hidden = false;
     btn.setAttribute("aria-expanded", "true");
     btn.textContent = "✕ Cerrar linterna y cápsula";
   }
 
-  function closeDrawer() {
-    const box = ensureDrawer();
-    box.hidden = true;
-    while (slots.length) {
-      const s = slots.pop();
-      if (s.parent) s.parent.insertBefore(s.el, s.next);
-      s.el.classList.add("lc-hidden-2027");
+  function closeModal() {
+    backdrop.hidden = true;
+    while (moved.length) {
+      const item = moved.pop();
+      item.el.classList.remove("lc-force-show");
+      if (item.parent) item.parent.insertBefore(item.el, item.next);
+      item.el.style.setProperty("display", "none", "important");
     }
-    box.innerHTML = "";
-    isOpen = false;
+    card.innerHTML = "";
     btn.setAttribute("aria-expanded", "false");
     btn.textContent = "🏮 Linterna y cápsula";
   }
 
   btn.addEventListener("click", () => {
-    if (isOpen) closeDrawer();
-    else openDrawer();
+    if (backdrop.hidden) openModal();
+    else closeModal();
   });
 
-  collapsePanels();
-  setTimeout(collapsePanels, 250);
-  setTimeout(collapsePanels, 900);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  hideOnPage();
+  setTimeout(hideOnPage, 300);
+  setTimeout(hideOnPage, 1000);
 })();
 </script>
 <!-- /LINTERNA_CAPSULA_2027 -->
