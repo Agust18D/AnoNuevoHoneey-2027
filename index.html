@@ -1435,5 +1435,105 @@
     document.getElementById("close-video").onclick = () => { vid.pause(); vidM.hidden = true; };
   </script>
   </div>
+<!-- FINAL_MODAL_AND_DRAWER_2027 -->
+<style id="final-modal-drawer-2027">
+  /* 1. Carta ILYseason: scroll fluido hasta la última línea */
+  [role="dialog"], .modal, .modal-content, .modal-dialog {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    max-height: 92dvh !important;
+    padding-bottom: 24px !important;
+  }
+
+  [class*="carta"], [class*="letter"], [id*="carta"], [id*="letter"],
+  .modal-body {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-bottom: 110px !important;
+  }
+
+  /* 2. Ocultar Lanzar linterna y Cápsula por defecto para despejar la galaxia */
+  body:not(.deseos-abiertos) form,
+  body:not(.deseos-abiertos) [class*="lantern"],
+  body:not(.deseos-abiertos) [class*="linterna"],
+  body:not(.deseos-abiertos) [class*="capsula"],
+  body:not(.deseos-abiertos) [class*="capsule"] {
+    display: none !important;
+  }
+
+  /* Botón flotante para abrir Linterna + Cápsula */
+  #btn-deseos-2027 {
+    position: fixed;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 9000;
+    border: 1px solid rgba(245, 208, 122, 0.55);
+    background: linear-gradient(135deg, rgba(88, 28, 135, 0.92), rgba(15, 10, 32, 0.95));
+    color: #fff7ed;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+  }
+
+  body.deseos-abiertos #btn-deseos-2027 {
+    background: linear-gradient(135deg, rgba(30, 20, 52, 0.96), rgba(12, 8, 24, 0.98));
+  }
+
+  /* Contenedor overlay cuando están abiertos */
+  body.deseos-abiertos form,
+  body.deseos-abiertos [class*="lantern"],
+  body.deseos-abiertos [class*="linterna"],
+  body.deseos-abiertos [class*="capsula"],
+  body.deseos-abiertos [class*="capsule"] {
+    position: relative;
+    z-index: 8500;
+    display: block !important;
+    width: calc(100% - 24px) !important;
+    max-width: 460px !important;
+    margin: 16px auto !important;
+    background: rgba(15, 10, 32, 0.94) !important;
+    border: 1px solid rgba(216, 180, 254, 0.4) !important;
+    border-radius: 20px !important;
+  }
+
+  body.deseos-abiertos [class*="capsula"],
+  body.deseos-abiertos [class*="capsule"] {
+    margin-bottom: 92px !important;
+  }
+</style>
+
+<script id="final-modal-drawer-js-2027">
+(function() {
+  function initDeseosToggle() {
+    if (document.getElementById("btn-deseos-2027")) return;
+    const btn = document.createElement("button");
+    btn.id = "btn-deseos-2027";
+    btn.type = "button";
+    btn.textContent = "🏮 Linterna y cápsula";
+    btn.addEventListener("click", function() {
+      const open = document.body.classList.toggle("deseos-abiertos");
+      btn.textContent = open ? "✕ Cerrar linterna y cápsula" : "🏮 Linterna y cápsula";
+      if (open) {
+        const target = document.querySelector('form, [class*="linterna"], [class*="lantern"]');
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+    document.body.appendChild(btn);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDeseosToggle);
+  } else {
+    initDeseosToggle();
+  }
+})();
+</script>
+<!-- /FINAL_MODAL_AND_DRAWER_2027 -->
 </body>
 </html>
